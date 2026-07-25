@@ -631,10 +631,40 @@
   }
 
   @media (max-width:900px){
-    .jg-picker{ max-width:160px; padding:0.55rem 0.6rem 0.65rem; }
-    .jg-picker-shape{ left:10px; top:10px; }
-    .jg-picker-color{ right:10px; top:10px; }
-    .jg-picker-label{ font-size:8.5px; }
+    .jg-picker{
+      max-width:none; width:auto;
+      padding:0.35rem;
+      top:8px;
+    }
+    .jg-picker-shape{ left:8px; }
+    .jg-picker-color{ right:8px; }
+    .jg-picker-label{ display:none; } /* icons are self-explanatory at this size; label text was eating width */
+    .jg-picker-grid{ grid-template-columns:repeat(4,26px); gap:4px; }
+    .jg-picker-grid-color{ grid-template-columns:repeat(3,22px); }
+    .jg-pick-item svg{ width:11px; height:11px; }
+  }
+
+  @media (max-width:480px){
+    /* .jarvis-cam-status duplicates what .jarvis-scene-hint already says
+       ("point to move, palm-hold to place") — on a narrow screen there
+       isn't room for both as separate always-on banners, so the shorter,
+       purely-technical one (hand-detection status) steps aside in favour
+       of the more actionable instructions. */
+    .jarvis-cam-status{ display:none; }
+
+    /* Bottom overlays previously sat on the same row (gesture-readout at
+       left:18px, scene-hint centered) and clipped into each other on
+       narrow screens. Stack them instead — readout just above the hint —
+       both full-width so each can wrap onto two lines without colliding. */
+    .jarvis-gesture-readout{
+      left:8px; right:8px; bottom:76px;
+      width:auto; justify-content:center;
+    }
+    .jarvis-scene-hint{
+      left:8px; right:8px; bottom:8px;
+      width:auto; max-width:none; transform:none;
+    }
+    .jg-row{ padding:0.4rem 0.6rem; font-size:9.5px; }
   }
 
   .jarvis-tools-pane{
@@ -686,7 +716,18 @@
   @media (max-width:900px){
     .jarvis-body{ flex-direction:column; overflow-y:auto; }
     .jarvis-tools-pane{ width:100%; border:none; border-bottom:1px solid rgba(158,125,78,0.2); }
-    .jarvis-scene-pane{ height:62vh; flex-shrink:0; }
+    .jarvis-scene-pane{
+      height:62vh; flex-shrink:0;
+      /* The base rule sets `flex:1` (flex-grow:1, flex-basis:0%) for the
+         desktop side-by-side layout. In this column layout that flex-grow
+         fights the explicit height above — flex-basis:0% makes the browser
+         size the item from the *remaining* space after flex distribution,
+         not from `height`, so the pane collapsed far below 62vh whenever
+         the tools panel below it had enough content to claim space first.
+         Resetting grow/basis here makes `height:62vh` the real, honored
+         constraint. */
+      flex-grow:0; flex-basis:auto;
+    }
   }
 
   /* ---------- JARVIS USAGE GUIDE MODAL ---------- */
