@@ -1,0 +1,2510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anand — Full Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F4EF;
+    --fg:#0C0B09;
+    --gold:#9E7D4E;
+    --gold-lt:#C0A070;
+    --gold-xlt:#E8D9C0;
+    --sand:#EDE6DA;
+    --warm:#F3EDE4;
+    --muted:#7A756E;
+    --bd:#DDD5C8;
+    --surface:#FDFAF5;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--fg);
+    font-family:'DM Sans',sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--gold);color:#fff;}
+  ::-webkit-scrollbar{width:6px;}
+  ::-webkit-scrollbar-track{background:var(--sand);}
+  ::-webkit-scrollbar-thumb{background:var(--gold-lt);border-radius:3px;}
+
+  .f-display{font-family:'Cormorant Garamond',serif;}
+  .label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--gold);}
+
+  /* NAV */
+  nav{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:24px 6vw;
+    background:rgba(247,244,239,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--bd);
+    transition:padding .3s;
+  }
+  .logo{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:500;
+    font-size:1.5rem;
+    letter-spacing:0.05em;
+  }
+  .logo .dot{color:var(--gold);}
+  .nav-links{display:flex;gap:2.6rem;align-items:center;}
+  .nav-links a{
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    font-weight:500;
+    color:var(--fg);
+    position:relative;
+    padding-bottom:4px;
+  }
+  .nav-links a::after{
+    content:'';
+    position:absolute;
+    bottom:0; left:0;
+    width:0; height:1px;
+    background:var(--gold);
+    transition:width .3s;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    font-weight:500;
+    padding:11px 22px;
+    border:1px solid var(--fg);
+    transition:all .3s;
+  }
+  .nav-cta:hover{background:var(--fg);color:var(--bg);}
+  @media (max-width:800px){ .nav-links{display:none;} }
+
+  /* HERO */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding:120px 6vw 60px;
+    overflow:hidden;
+  }
+  #hero-canvas{
+    position:absolute;
+    top:0; right:0;
+    width:60%; height:100%;
+    opacity:0.85;
+    pointer-events:none;
+  }
+  @media (max-width:900px){ #hero-canvas{width:100%; opacity:0.4;} }
+
+  .hero-inner{
+    position:relative;
+    z-index:2;
+    max-width:640px;
+  }
+  .hero-eyebrow{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:1.6rem;
+    opacity:0;
+    animation:fadeUp .9s ease forwards .1s;
+  }
+  .hero-eyebrow .line{width:36px;height:1px;background:var(--gold);}
+  .hero h1{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:500;
+    font-size:clamp(2.8rem, 6vw, 5.2rem);
+    line-height:1.05;
+    letter-spacing:-0.01em;
+    margin-bottom:1.6rem;
+    opacity:0;
+    animation:fadeUp .9s ease forwards .25s;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--gold);
+    font-weight:400;
+  }
+  .hero p{
+    font-size:1.05rem;
+    color:var(--muted);
+    max-width:480px;
+    margin-bottom:2.4rem;
+    opacity:0;
+    animation:fadeUp .9s ease forwards .4s;
+  }
+  .hero-cta{
+    display:flex;
+    gap:1rem;
+    flex-wrap:wrap;
+    opacity:0;
+    animation:fadeUp .9s ease forwards .55s;
+  }
+  .btn{
+    font-size:11px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    font-weight:500;
+    padding:15px 30px;
+    transition:all .3s;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+  }
+  .btn-fill{background:var(--fg);color:var(--bg);border:1px solid var(--fg);}
+  .btn-fill:hover{background:var(--gold);border-color:var(--gold);}
+  .btn-outline{border:1px solid var(--bd);color:var(--fg);}
+  .btn-outline:hover{border-color:var(--fg);}
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);} }
+
+  .hero-stats{
+    display:flex;
+    gap:3rem;
+    margin-top:4rem;
+    padding-top:2.2rem;
+    border-top:1px solid var(--bd);
+    opacity:0;
+    animation:fadeUp .9s ease forwards .7s;
+  }
+  .stat-num{
+    font-family:'Cormorant Garamond',serif;
+    font-size:2.2rem;
+    font-weight:500;
+    color:var(--fg);
+  }
+  .stat-label{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:2px;}
+
+  /* SECTIONS */
+  section{ padding:7rem 6vw; max-width:1180px; margin:0 auto; }
+  .section-head{ margin-bottom:3.5rem; max-width:600px; }
+  .section-head .label{ margin-bottom:1rem; display:block; }
+  .section-head h2{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:500;
+    font-size:clamp(2rem, 4vw, 3rem);
+    line-height:1.1;
+  }
+  .section-head h2 em{ font-style:italic; color:var(--gold); font-weight:400; }
+
+  /* ABOUT */
+  #about{ background:var(--warm); border-top:1px solid var(--bd); border-bottom:1px solid var(--bd); }
+  .about-grid{ display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+  .about-text p{ color:var(--muted); font-size:1.02rem; margin-bottom:1.3rem; }
+  .about-text strong{ color:var(--fg); font-weight:600; }
+  .about-card{
+    background:var(--surface);
+    border:1px solid var(--bd);
+    padding:2.6rem;
+  }
+  .about-card-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:1rem 0;
+    border-bottom:1px solid var(--bd);
+  }
+  .about-card-row:last-child{ border-bottom:none; }
+  .about-card-row .k{ font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+  .about-card-row .v{ font-family:'Cormorant Garamond',serif; font-size:1.15rem; font-weight:500; text-align:right; }
+  @media (max-width:800px){ .about-grid{ grid-template-columns:1fr; gap:3rem; } }
+
+  /* SKILLS */
+  .skills-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1px; background:var(--bd); border:1px solid var(--bd); }
+  .skill-card{ background:var(--surface); padding:2.2rem; transition:background .3s; }
+  .skill-card:hover{ background:var(--gold-xlt); }
+  .skill-card .num{ font-family:'Cormorant Garamond',serif; font-size:1.6rem; color:var(--gold-lt); margin-bottom:0.8rem; }
+  .skill-card h3{ font-family:'Cormorant Garamond',serif; font-weight:500; font-size:1.3rem; margin-bottom:1rem; }
+  .skill-tags{ display:flex; flex-wrap:wrap; gap:8px; }
+  .skill-tags span{ font-size:11.5px; color:var(--muted); border:1px solid var(--bd); padding:5px 12px; }
+
+  /* PROJECTS */
+  #projects{ background:var(--warm); border-top:1px solid var(--bd); border-bottom:1px solid var(--bd); }
+  .project-list{ display:flex; flex-direction:column; }
+  .project-card{
+    display:grid;
+    grid-template-columns:80px 1fr auto;
+    gap:2rem;
+    align-items:center;
+    padding:2.4rem 0;
+    border-bottom:1px solid var(--bd);
+    color:inherit;
+    transition:padding-left .3s;
+  }
+  .project-card:first-child{ border-top:1px solid var(--bd); }
+  .project-card:hover{ padding-left:0.8rem; }
+  .project-num{ font-family:'Cormorant Garamond',serif; font-size:2rem; color:var(--gold-lt); }
+  .project-info h3{ font-family:'Cormorant Garamond',serif; font-weight:500; font-size:1.5rem; margin-bottom:0.5rem; }
+  .project-info p{ color:var(--muted); font-size:0.96rem; max-width:520px; margin-bottom:0.9rem; }
+  .project-stack{ display:flex; flex-wrap:wrap; gap:8px; }
+  .project-stack span{ font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--gold); }
+  .project-stack span:not(:last-child)::after{ content:'·'; margin-left:8px; color:var(--bd); }
+  .project-arrow{ font-family:'Cormorant Garamond',serif; font-size:1.8rem; color:var(--muted); transition:transform .3s, color .3s; }
+  .project-card:hover .project-arrow{ transform:translateX(8px); color:var(--gold); }
+  @media (max-width:700px){ .project-card{ grid-template-columns:1fr; gap:0.8rem; } .project-num{font-size:1.4rem;} .project-arrow{display:none;} }
+
+  /* CONTACT */
+  .contact-inner{ text-align:center; max-width:600px; margin:0 auto; }
+  .contact-inner .label{ justify-content:center; display:flex; margin-bottom:1.2rem; }
+  .contact-inner h2{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:500;
+    font-size:clamp(2.2rem, 5vw, 3.4rem);
+    margin-bottom:1.4rem;
+    line-height:1.1;
+  }
+  .contact-inner h2 em{ font-style:italic; color:var(--gold); font-weight:400; }
+  .contact-inner p{ color:var(--muted); margin-bottom:2.6rem; font-size:1.05rem; }
+  .contact-links{ display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+
+  footer{
+    text-align:center;
+    padding:3rem 6vw;
+    border-top:1px solid var(--bd);
+    font-size:11.5px;
+    letter-spacing:.06em;
+    color:var(--muted);
+  }
+  footer .gold{ color:var(--gold); }
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  /* ---------- MENU BUTTON (top right) ---------- */
+  .menu-btn{
+    width:44px; height:44px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+    border:1px solid var(--bd);
+    background:var(--surface);
+    cursor:pointer;
+    transition:border-color .3s, background .3s;
+    flex-shrink:0;
+  }
+  .menu-btn:hover{ border-color:var(--gold); background:var(--gold-xlt); }
+  .menu-btn span{ width:18px; height:1px; background:var(--fg); transition:all .3s; }
+  .menu-btn.open span:nth-child(1){ transform:translateY(6px) rotate(45deg); }
+  .menu-btn.open span:nth-child(2){ opacity:0; }
+  .menu-btn.open span:nth-child(3){ transform:translateY(-6px) rotate(-45deg); }
+  .menu-btn.open{ border-color:var(--gold); }
+
+  .menu-panel{
+    position:fixed; top:82px; right:6vw; z-index:120;
+    background:var(--surface);
+    border:1px solid var(--bd);
+    min-width:230px;
+    box-shadow:0 20px 50px rgba(12,11,9,0.1);
+    opacity:0; transform:translateY(-12px); pointer-events:none;
+    transition:opacity .3s ease, transform .3s ease;
+  }
+  .menu-panel.show{ opacity:1; transform:translateY(0); pointer-events:all; }
+  .menu-item{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:1rem 1.4rem;
+    font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:500;
+    border-bottom:1px solid var(--bd);
+    cursor:pointer;
+    transition:background .2s, color .2s, padding-left .2s;
+  }
+  .menu-item:last-child{ border-bottom:none; }
+  .menu-item:hover{ background:var(--gold-xlt); color:var(--gold); padding-left:1.7rem; }
+  .menu-item .mi-n{ font-family:'Cormorant Garamond',serif; font-size:1rem; color:var(--gold-lt); text-transform:none; letter-spacing:0; }
+
+  /* ---------- AI CHAT WIDGET (bottom left) ---------- */
+  .chat-fab{
+    position:fixed; bottom:28px; left:28px; z-index:120;
+    width:58px; height:58px; border-radius:50%;
+    background:var(--fg);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    box-shadow:0 12px 30px rgba(12,11,9,0.22);
+    transition:transform .3s ease, background .3s ease;
+  }
+  .chat-fab:hover{ transform:scale(1.06); background:var(--gold); }
+  .chat-fab svg{ width:24px; height:24px; stroke:var(--bg); }
+  .chat-fab .fab-badge{
+    position:absolute; top:-3px; right:-3px;
+    width:11px; height:11px; border-radius:50%;
+    background:var(--gold-lt); border:2px solid var(--bg);
+  }
+  .chat-fab.hide-badge .fab-badge{ display:none; }
+
+  .chat-window{
+    position:fixed; bottom:100px; left:28px; z-index:121;
+    width:min(370px, 88vw); height:min(540px, 68vh);
+    background:var(--surface);
+    border:1px solid var(--bd);
+    display:flex; flex-direction:column; overflow:hidden;
+    box-shadow:0 30px 70px rgba(12,11,9,0.18);
+    opacity:0; transform:translateY(20px) scale(0.96); pointer-events:none;
+    transition:opacity .3s ease, transform .3s ease;
+  }
+  .chat-window.show{ opacity:1; transform:translateY(0) scale(1); pointer-events:all; }
+
+  .chat-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:1.1rem 1.3rem;
+    border-bottom:1px solid var(--bd);
+    background:var(--warm);
+  }
+  .chat-head-info{ display:flex; align-items:center; gap:11px; }
+  .chat-avatar{
+    width:36px; height:36px; border-radius:50%;
+    background:var(--fg);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Cormorant Garamond',serif; font-weight:600; font-size:1rem; color:var(--bg);
+  }
+  .ch-name{ font-size:13px; font-weight:600; }
+  .ch-status{ font-size:10.5px; color:var(--gold); letter-spacing:.06em; display:flex; align-items:center; gap:5px; margin-top:1px; }
+  .ch-status .dp{ width:6px; height:6px; border-radius:50%; background:var(--gold); }
+  .chat-close{
+    width:28px; height:28px;
+    display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--bd);
+    background:var(--surface);
+    cursor:pointer; color:var(--muted); font-size:0.85rem;
+    transition:all .2s;
+  }
+  .chat-close:hover{ border-color:var(--gold); color:var(--gold); }
+
+  .chat-body{ flex:1; overflow-y:auto; padding:1.2rem; display:flex; flex-direction:column; gap:0.85rem; }
+  .chat-body::-webkit-scrollbar{ width:5px; }
+  .chat-body::-webkit-scrollbar-thumb{ background:var(--bd); }
+
+  .msg{ max-width:85%; font-size:0.87rem; line-height:1.55; padding:0.7rem 0.95rem; animation:msgIn .3s ease; }
+  @keyframes msgIn{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+  .msg.bot{ align-self:flex-start; background:var(--warm); border:1px solid var(--bd); color:var(--fg); }
+  .msg.user{ align-self:flex-end; background:var(--fg); color:var(--bg); font-weight:500; }
+  .msg.typing{ display:flex; gap:4px; align-items:center; padding:0.9rem 1rem; }
+  .msg.typing span{ width:5px; height:5px; border-radius:50%; background:var(--muted); animation:typingDot 1.2s ease-in-out infinite; }
+  .msg.typing span:nth-child(2){ animation-delay:0.15s; }
+  .msg.typing span:nth-child(3){ animation-delay:0.3s; }
+  @keyframes typingDot{ 0%,60%,100%{ opacity:0.3; transform:translateY(0); } 30%{ opacity:1; transform:translateY(-3px); } }
+
+  .chat-suggestions{ display:flex; flex-direction:column; gap:6px; padding:0 1.2rem 0.9rem; }
+  .chat-suggestions.hide{ display:none; }
+  .cs-item{
+    font-size:0.78rem; color:var(--gold);
+    background:var(--gold-xlt); border:1px solid var(--bd);
+    padding:0.6rem 0.85rem; cursor:pointer; text-align:left;
+    transition:all .2s;
+  }
+  .cs-item:hover{ border-color:var(--gold); background:var(--gold-lt); color:var(--surface); }
+
+  .chat-input-row{ display:flex; align-items:center; gap:8px; padding:0.9rem 1rem; border-top:1px solid var(--bd); }
+  .chat-input{
+    flex:1; background:var(--warm); border:1px solid var(--bd);
+    padding:0.7rem 1.1rem; font-family:'DM Sans',sans-serif; font-size:0.85rem; color:var(--fg); outline:none;
+    transition:border-color .2s;
+  }
+  .chat-input:focus{ border-color:var(--gold); }
+  .chat-input::placeholder{ color:var(--muted); }
+  .chat-send{
+    width:38px; height:38px; flex-shrink:0;
+    background:var(--fg); border:none; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition:background .2s, transform .2s;
+  }
+  .chat-send:hover{ background:var(--gold); transform:scale(1.05); }
+  .chat-send:disabled{ opacity:0.4; cursor:default; transform:none; }
+  .chat-send svg{ width:15px; height:15px; stroke:var(--bg); }
+
+  @media (max-width:480px){
+    .chat-window{ left:2.5vw; bottom:92px; width:95vw; height:74vh; }
+    .chat-fab{ left:20px; bottom:20px; }
+    .menu-panel{ right:4vw; min-width:210px; }
+  }
+
+  /* ---------- MUSIC MENU TOGGLE ---------- */
+  .menu-item-music{ cursor:pointer; }
+  .menu-item-music.open{ background:var(--gold-xlt); color:var(--gold); }
+  .mi-toggle{ position:relative; display:inline-block; width:34px; height:19px; flex-shrink:0; }
+  .mi-toggle input{ opacity:0; width:0; height:0; }
+  .mi-toggle-track{
+    position:absolute; inset:0; cursor:pointer;
+    background:var(--bd); border-radius:20px;
+    transition:background .25s;
+  }
+  .mi-toggle-track::before{
+    content:''; position:absolute;
+    height:13px; width:13px; left:3px; top:3px;
+    background:var(--surface); border-radius:50%;
+    transition:transform .25s;
+    box-shadow:0 1px 2px rgba(12,11,9,0.25);
+  }
+  .mi-toggle input:checked + .mi-toggle-track{ background:var(--gold); }
+  .mi-toggle input:checked + .mi-toggle-track::before{ transform:translateX(15px); }
+
+  /* ---------- MUSIC PANEL ---------- */
+  .music-panel{
+    position:fixed; top:82px; right:6vw; z-index:120;
+    background:var(--surface);
+    border:1px solid var(--bd);
+    min-width:270px;
+    box-shadow:0 20px 50px rgba(12,11,9,0.1);
+    opacity:0; transform:translateY(-12px); pointer-events:none;
+    transition:opacity .3s ease, transform .3s ease;
+    padding:0.4rem 0;
+  }
+  .music-panel.show{ opacity:1; transform:translateY(0); pointer-events:all; }
+  .mp-head{
+    font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; font-weight:500;
+    color:var(--muted); padding:0.9rem 1.3rem 0.5rem;
+  }
+  .mp-sound{
+    display:flex; align-items:flex-start; gap:12px;
+    padding:0.7rem 1.3rem;
+    border-bottom:1px solid var(--bd);
+    transition:background .2s;
+  }
+  .mp-sound:last-of-type{ border-bottom:none; }
+  .mp-sound.playing{ background:var(--gold-xlt); }
+  .mp-icon{
+    width:28px; height:28px; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--bd); background:var(--surface);
+    margin-top:1px;
+  }
+  .mp-icon svg{ width:15px; height:15px; stroke:var(--muted); }
+  .mp-sound.playing .mp-icon{ border-color:var(--gold); }
+  .mp-sound.playing .mp-icon svg{ stroke:var(--gold); }
+  .mp-sound-main{ flex:1; min-width:0; }
+  .mp-sound-top{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px; }
+  .mp-name{ font-size:12.5px; font-weight:500; }
+  .mp-power{
+    width:24px; height:24px; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--bd); background:none; border-radius:50%;
+    cursor:pointer; padding:0;
+    transition:border-color .2s, background .2s;
+  }
+  .mp-power svg{ width:12px; height:12px; stroke:var(--muted); transition:stroke .2s; }
+  .mp-power:hover{ border-color:var(--gold); }
+  .mp-sound.playing .mp-power{ border-color:var(--gold); background:var(--gold); }
+  .mp-sound.playing .mp-power svg{ stroke:var(--surface); }
+  .mp-vol-slider{ width:100%; accent-color:var(--gold); cursor:pointer; }
+  .mp-divider{ height:1px; background:var(--bd); margin:0.2rem 0 0; }
+  .mp-volume-row{ display:flex; align-items:center; gap:12px; padding:0.9rem 1.3rem 0.9rem; }
+  .mp-vol-label{ font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); white-space:nowrap; }
+  #mpVolume{ flex:1; accent-color:var(--gold); cursor:pointer; }
+
+  @media (max-width:480px){
+    .music-panel{ right:4vw; min-width:250px; }
+  }
+  /* ---------- JARVIS: HAND-GESTURE 3D BLOCK BUILDER ---------- */
+  .jarvis-overlay{
+    position:fixed; inset:0; z-index:400;
+    background:#0A0D10;
+    display:none; flex-direction:column;
+    opacity:0; transition:opacity .35s ease;
+  }
+  .jarvis-overlay.show{ display:flex; }
+  .jarvis-overlay.show.in{ opacity:1; }
+
+  .jarvis-top{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:1rem 1.6rem;
+    border-bottom:1px solid rgba(158,125,78,0.25);
+    background:rgba(255,255,255,0.02);
+    flex-shrink:0;
+  }
+  .jarvis-title{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Cormorant Garamond',serif; font-size:1.25rem; color:#F4EFE6; letter-spacing:.02em;
+  }
+  .jarvis-title em{ font-style:italic; color:var(--gold-lt); font-weight:400; }
+  .jarvis-dot{ width:8px; height:8px; border-radius:50%; background:var(--gold-lt); box-shadow:0 0 10px var(--gold-lt); animation:jarvisPulse 1.6s ease-in-out infinite; }
+  @keyframes jarvisPulse{ 0%,100%{ opacity:0.5; } 50%{ opacity:1; } }
+  .jarvis-top-actions{ display:flex; gap:10px; }
+  .jarvis-btn{
+    font-family:'DM Sans',sans-serif; font-size:11px; letter-spacing:.1em; text-transform:uppercase; font-weight:500;
+    padding:0.55rem 1rem; border:1px solid rgba(224,199,153,0.3); color:#E8DEC8;
+    background:transparent; cursor:pointer; transition:all .2s;
+  }
+  .jarvis-btn:hover{ border-color:var(--gold-lt); color:var(--gold-lt); background:rgba(158,125,78,0.12); }
+  .jarvis-btn-close:hover{ border-color:#C56B5D; color:#E48A7E; }
+
+  .jarvis-body{ flex:1; display:flex; overflow:hidden; min-height:0; }
+
+  .jarvis-cam-pane{
+    width:250px; flex-shrink:0; display:flex; flex-direction:column;
+    border-right:1px solid rgba(158,125,78,0.2); padding:1rem;
+    gap:0.9rem; overflow-y:auto;
+  }
+  .jarvis-cam-wrap{
+    position:relative; width:100%; aspect-ratio:4/3;
+    background:#050708; border:1px solid rgba(158,125,78,0.3);
+    overflow:hidden;
+  }
+  .jarvis-cam-wrap video{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    transform:scaleX(-1);
+  }
+  .jarvis-cam-wrap canvas{
+    position:absolute; inset:0; width:100%; height:100%;
+    transform:scaleX(-1);
+  }
+  .jarvis-cam-status{
+    position:absolute; left:0; right:0; bottom:0;
+    font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; text-align:center;
+    color:#E8DEC8; background:rgba(5,7,8,0.75); padding:6px 8px;
+  }
+  .jarvis-gesture-readout{ border:1px solid rgba(158,125,78,0.2); }
+  .jg-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0.7rem 0.9rem; border-bottom:1px solid rgba(158,125,78,0.15);
+    font-size:11.5px; color:#C9C1B2;
+  }
+  .jg-row:last-child{ border-bottom:none; }
+  .jg-k{ letter-spacing:.08em; text-transform:uppercase; color:#7E7568; font-size:10px; }
+  .jg-v{ color:var(--gold-lt); font-weight:500; }
+
+  .jarvis-scene-pane{ flex:1; position:relative; min-width:0; }
+  .jarvis-scene-pane canvas{ width:100%; height:100%; display:block; }
+  .jarvis-scene-hint{
+    position:absolute; left:50%; bottom:22px; transform:translateX(-50%);
+    font-size:11.5px; color:#C9C1B2; background:rgba(5,7,8,0.6);
+    border:1px solid rgba(158,125,78,0.25); padding:0.6rem 1.1rem;
+    max-width:80%; text-align:center; letter-spacing:.01em;
+  }
+
+  /* ---------- in-scene gesture-only pickers ---------- */
+  .jg-picker{
+    position:absolute; top:18px;
+    background:rgba(8,10,13,0.72); backdrop-filter:blur(6px);
+    border:1px solid rgba(158,125,78,0.3);
+    padding:0.7rem 0.8rem 0.8rem;
+    max-width:200px;
+  }
+  .jg-picker-shape{ left:18px; }
+  .jg-picker-color{ right:18px; }
+  .jg-picker-label{
+    font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; color:#8A8172;
+    margin-bottom:0.55rem; display:flex; align-items:baseline; gap:6px;
+  }
+  .jg-picker-sub{ font-size:8.5px; color:#5E584D; text-transform:none; letter-spacing:.02em; font-style:italic; }
+  .jg-picker-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+  .jg-picker-grid-color{ grid-template-columns:repeat(6,1fr); }
+
+  .jg-pick-item{
+    position:relative; aspect-ratio:1;
+    border:1px solid rgba(158,125,78,0.3);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; transition:border-color .2s;
+    overflow:hidden;
+  }
+  .jg-pick-item.active{ border-color:var(--gold-lt); }
+  .jg-pick-item svg{ width:15px; height:15px; stroke:#B9AF9E; position:relative; z-index:2; }
+  .jg-pick-item.active svg{ stroke:var(--gold-lt); }
+
+  .jg-pick-color-item{ border-radius:50%; }
+  .jg-pick-color-item.active{ box-shadow:0 0 0 1px rgba(244,239,230,0.6) inset; }
+
+  /* radial fill that grows as the gesture hold progresses, driven by a
+     CSS variable set from JS each frame */
+  .jg-pick-item::before{
+    content:''; position:absolute; inset:0; z-index:1;
+    background:conic-gradient(rgba(158,125,78,0.85) calc(var(--hold,0) * 360deg), transparent 0deg);
+    opacity:0.9;
+  }
+  .jg-pick-color-item::before{
+    background:conic-gradient(rgba(244,239,230,0.55) calc(var(--hold,0) * 360deg), transparent 0deg);
+  }
+
+  @media (max-width:900px){
+    .jg-picker{ max-width:160px; padding:0.55rem 0.6rem 0.65rem; }
+    .jg-picker-shape{ left:10px; top:10px; }
+    .jg-picker-color{ right:10px; top:10px; }
+    .jg-picker-label{ font-size:8.5px; }
+  }
+
+  .jarvis-tools-pane{
+    width:270px; flex-shrink:0; border-left:1px solid rgba(158,125,78,0.2);
+    padding:1.1rem; overflow-y:auto; display:flex; flex-direction:column; gap:1.4rem;
+  }
+  .jt-label{ font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:#8A8172; margin-bottom:0.7rem; }
+  .jt-shapes{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .jt-shape{
+    aspect-ratio:1; border:1px solid rgba(158,125,78,0.25); background:transparent;
+    display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all .2s;
+  }
+  .jt-shape svg{ width:18px; height:18px; stroke:#B9AF9E; }
+  .jt-shape:hover{ border-color:var(--gold-lt); }
+  .jt-shape.active{ border-color:var(--gold-lt); background:rgba(158,125,78,0.15); }
+  .jt-shape.active svg{ stroke:var(--gold-lt); }
+
+  .jt-colors{ display:grid; grid-template-columns:repeat(6,1fr); gap:8px; }
+  .jt-color{
+    aspect-ratio:1; border-radius:50%; cursor:pointer; border:2px solid transparent;
+    transition:transform .15s, border-color .15s;
+  }
+  .jt-color:hover{ transform:scale(1.12); }
+  .jt-color.active{ border-color:#F4EFE6; }
+
+  .jt-modes{ display:flex; gap:8px; }
+  .jt-mode{
+    flex:1; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase;
+    padding:0.55rem 0.4rem; border:1px solid rgba(158,125,78,0.25); color:#B9AF9E;
+    background:transparent; cursor:pointer; transition:all .2s;
+  }
+  .jt-mode:hover{ border-color:var(--gold-lt); }
+  .jt-mode.active{ border-color:var(--gold-lt); color:var(--gold-lt); background:rgba(158,125,78,0.15); }
+
+  .jt-empty{ font-size:11.5px; color:#7E7568; line-height:1.5; }
+  .jt-editor{ display:flex; flex-direction:column; gap:0.9rem; }
+  .jt-edit-row{ display:flex; flex-direction:column; gap:6px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:#8A8172; }
+  .jt-edit-row input[type="range"]{ accent-color:var(--gold-lt); cursor:pointer; }
+  .jt-edit-actions{ display:flex; gap:8px; }
+  .jt-btn{
+    flex:1; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; font-weight:500;
+    padding:0.6rem 0.7rem; border:1px solid rgba(158,125,78,0.3); color:#E8DEC8;
+    background:transparent; cursor:pointer; transition:all .2s;
+  }
+  .jt-btn:hover{ border-color:var(--gold-lt); color:var(--gold-lt); }
+  .jt-btn-danger:hover{ border-color:#C56B5D; color:#E48A7E; }
+  .jt-btn-reset{ width:100%; }
+
+  @media (max-width:900px){
+    .jarvis-body{ flex-direction:column; overflow-y:auto; }
+    .jarvis-cam-pane, .jarvis-tools-pane{ width:100%; border:none; border-bottom:1px solid rgba(158,125,78,0.2); }
+    .jarvis-cam-wrap{ max-width:280px; margin:0 auto; }
+    .jarvis-scene-pane{ height:52vh; flex-shrink:0; }
+  }
+
+  /* ---------- JARVIS USAGE GUIDE MODAL ---------- */
+  .jarvis-guide{
+    position:fixed; inset:0; z-index:410;
+    background:rgba(5,7,8,0.72);
+    display:none; align-items:center; justify-content:center;
+    padding:5vw;
+  }
+  .jarvis-guide.show{ display:flex; }
+  .jg-card{
+    width:min(560px, 100%); max-height:86vh; overflow-y:auto;
+    background:#11151A; border:1px solid rgba(158,125,78,0.3);
+    padding:1.7rem 1.8rem 1.9rem;
+  }
+  .jg-card-head{
+    display:flex; align-items:center; justify-content:space-between;
+    font-family:'Cormorant Garamond',serif; font-size:1.4rem; color:#F4EFE6;
+    margin-bottom:1.3rem;
+  }
+  .jg-close{ background:none; border:none; color:#8A8172; font-size:1.5rem; line-height:1; cursor:pointer; }
+  .jg-close:hover{ color:var(--gold-lt); }
+  .jg-step{ display:flex; gap:14px; margin-bottom:1.3rem; }
+  .jg-step-icon{
+    width:36px; height:36px; flex-shrink:0; border:1px solid rgba(158,125,78,0.3);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .jg-step-icon svg{ width:17px; height:17px; stroke:var(--gold-lt); }
+  .jg-step h4{ font-family:'Cormorant Garamond',serif; font-weight:500; font-size:1.05rem; color:#F4EFE6; margin-bottom:0.3rem; }
+  .jg-step p{ font-size:12.5px; line-height:1.6; color:#B9AF9E; }
+  .jg-note{ font-size:11.5px; color:#8A8172; font-style:italic; margin:0.4rem 0 1.3rem; }
+  .jg-start{ width:100%; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">anand<span class="dot">.</span></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+  </div>
+  <div class="menu-btn" id="menuBtn"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="music-panel" id="musicPanel">
+  <div class="mp-head">Ambient Sound</div>
+
+  <div class="mp-sound" data-sound="birds">
+    <div class="mp-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15c3-5 6-5 9 0 3-5 6-5 9 0"/></svg>
+    </div>
+    <div class="mp-sound-main">
+      <div class="mp-sound-top">
+        <span class="mp-name">Birds</span>
+        <button class="mp-power" type="button" data-sound="birds" aria-label="Toggle birds sound">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v8"/><path d="M18.4 6.6a9 9 0 1 1-12.77.03"/></svg>
+        </button>
+      </div>
+      <input type="range" class="mp-vol-slider" data-sound="birds" min="0" max="100" value="55">
+    </div>
+  </div>
+
+  <div class="mp-sound" data-sound="rain">
+    <div class="mp-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16a4 4 0 0 1 .5-8 5 5 0 0 1 9.7-1.5A4 4 0 0 1 18 16H7z"/><path d="M8 19v1.5"/><path d="M12 19v2.5"/><path d="M16 19v1.5"/></svg>
+    </div>
+    <div class="mp-sound-main">
+      <div class="mp-sound-top">
+        <span class="mp-name">Rain</span>
+        <button class="mp-power" type="button" data-sound="rain" aria-label="Toggle rain sound">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v8"/><path d="M18.4 6.6a9 9 0 1 1-12.77.03"/></svg>
+        </button>
+      </div>
+      <input type="range" class="mp-vol-slider" data-sound="rain" min="0" max="100" value="55">
+    </div>
+  </div>
+
+  <div class="mp-sound" data-sound="ocean">
+    <div class="mp-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9c1.5-1.5 3.5-1.5 5 0s3.5 1.5 5 0 3.5-1.5 5 0 3.5 1.5 5 0"/><path d="M2 15c1.5-1.5 3.5-1.5 5 0s3.5 1.5 5 0 3.5-1.5 5 0 3.5 1.5 5 0"/></svg>
+    </div>
+    <div class="mp-sound-main">
+      <div class="mp-sound-top">
+        <span class="mp-name">Ocean Waves</span>
+        <button class="mp-power" type="button" data-sound="ocean" aria-label="Toggle ocean waves sound">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v8"/><path d="M18.4 6.6a9 9 0 1 1-12.77.03"/></svg>
+        </button>
+      </div>
+      <input type="range" class="mp-vol-slider" data-sound="ocean" min="0" max="100" value="55">
+    </div>
+  </div>
+
+  <div class="mp-sound" data-sound="water">
+    <div class="mp-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg>
+    </div>
+    <div class="mp-sound-main">
+      <div class="mp-sound-top">
+        <span class="mp-name">Flowing Water</span>
+        <button class="mp-power" type="button" data-sound="water" aria-label="Toggle flowing water sound">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v8"/><path d="M18.4 6.6a9 9 0 1 1-12.77.03"/></svg>
+        </button>
+      </div>
+      <input type="range" class="mp-vol-slider" data-sound="water" min="0" max="100" value="55">
+    </div>
+  </div>
+
+  <div class="mp-sound" data-sound="wind">
+    <div class="mp-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 4.6a2 2 0 1 1 1.4 3.4H2"/><path d="M17.4 8.6A2 2 0 1 1 19 12H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>
+    </div>
+    <div class="mp-sound-main">
+      <div class="mp-sound-top">
+        <span class="mp-name">Wind</span>
+        <button class="mp-power" type="button" data-sound="wind" aria-label="Toggle wind sound">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v8"/><path d="M18.4 6.6a9 9 0 1 1-12.77.03"/></svg>
+        </button>
+      </div>
+      <input type="range" class="mp-vol-slider" data-sound="wind" min="0" max="100" value="55">
+    </div>
+  </div>
+
+  <div class="mp-divider"></div>
+  <div class="mp-volume-row">
+    <span class="mp-vol-label">Master Volume</span>
+    <input type="range" id="mpVolume" min="0" max="100" value="55">
+  </div>
+</div>
+
+<div class="menu-panel" id="menuPanel">
+  <div class="menu-item" data-scroll="about"><span>About</span><span class="mi-n">01</span></div>
+  <div class="menu-item" data-scroll="skills"><span>Skills</span><span class="mi-n">02</span></div>
+  <div class="menu-item" data-scroll="projects"><span>Projects</span><span class="mi-n">03</span></div>
+  <div class="menu-item" data-scroll="contact"><span>Contact</span><span class="mi-n">04</span></div>
+  <div class="menu-item menu-item-music" id="menuMusicItem">
+    <span>Music</span>
+    <label class="mi-toggle" title="Turn ambient sound on/off">
+      <input type="checkbox" id="musicMasterToggle">
+      <span class="mi-toggle-track"></span>
+    </label>
+  </div>
+  <div class="menu-item" id="menuJarvisOpen"><span>Jarvis</span><span class="mi-n">✧</span></div>
+  <div class="menu-item" id="menuChatOpen"><span>Ask AI</span><span class="mi-n">✦</span></div>
+</div>
+
+<!-- ---------- JARVIS: HAND-GESTURE 3D BLOCK BUILDER ---------- -->
+<div class="jarvis-overlay" id="jarvisOverlay">
+  <div class="jarvis-top">
+    <div class="jarvis-title">
+      <span class="jarvis-dot"></span>
+      <span>Jarvis <em>Gesture Builder</em></span>
+    </div>
+    <div class="jarvis-top-actions">
+      <button class="jarvis-btn" id="jarvisGuideBtn">Usage Guide</button>
+      <button class="jarvis-btn jarvis-btn-close" id="jarvisCloseBtn">Close</button>
+    </div>
+  </div>
+
+  <div class="jarvis-body">
+    <div class="jarvis-cam-pane">
+      <div class="jarvis-cam-wrap">
+        <video id="jarvisVideo" autoplay playsinline muted></video>
+        <canvas id="jarvisHandCanvas"></canvas>
+        <div class="jarvis-cam-status" id="jarvisCamStatus">Starting camera…</div>
+      </div>
+      <div class="jarvis-gesture-readout">
+        <div class="jg-row"><span class="jg-k">Hand</span><span class="jg-v" id="jgHand">Not detected</span></div>
+        <div class="jg-row"><span class="jg-k">Gesture</span><span class="jg-v" id="jgGesture">—</span></div>
+      </div>
+    </div>
+
+    <div class="jarvis-scene-pane">
+      <canvas id="jarvisScene"></canvas>
+      <div class="jarvis-scene-hint" id="jarvisSceneHint">Point to move the cursor. Open palm &amp; hold 2s over the grid to place a block.</div>
+
+      <div class="jg-picker jg-picker-shape" id="jgShapePicker">
+        <div class="jg-picker-label">Shape <span class="jg-picker-sub">point &amp; hold</span></div>
+        <div class="jg-picker-grid" id="jgShapeGrid"></div>
+      </div>
+
+      <div class="jg-picker jg-picker-color" id="jgColorPicker">
+        <div class="jg-picker-label">Colour <span class="jg-picker-sub">point &amp; hold</span></div>
+        <div class="jg-picker-grid jg-picker-grid-color" id="jgColorGrid"></div>
+      </div>
+    </div>
+
+    <div class="jarvis-tools-pane">
+      <div class="jt-group">
+        <div class="jt-label">Add Block</div>
+        <div class="jt-shapes">
+          <button class="jt-shape active" data-shape="cube" title="Cube"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="M3 7l9 5 9-5"/><path d="M12 12v10"/></svg></button>
+          <button class="jt-shape" data-shape="sphere" title="Sphere"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12c3-3 15-3 18 0"/><path d="M12 3c-3 3-3 15 0 18"/></svg></button>
+          <button class="jt-shape" data-shape="cylinder" title="Cylinder"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v14a7 3 0 0 0 14 0V5"/></svg></button>
+          <button class="jt-shape" data-shape="cone" title="Cone"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 20 20H4L12 2Z"/><ellipse cx="12" cy="20" rx="8" ry="2"/></svg></button>
+        </div>
+        <button class="jt-btn" id="jtAddBlock" style="width:100%; margin-top:10px;">Add Block</button>
+      </div>
+
+      <div class="jt-group">
+        <div class="jt-label">Colour</div>
+        <div class="jt-colors" id="jtColors"></div>
+      </div>
+
+      <div class="jt-group">
+        <div class="jt-label">Gesture Mode</div>
+        <div class="jt-modes">
+          <button class="jt-mode active" data-mode="move">Move</button>
+          <button class="jt-mode" data-mode="rotate">Rotate</button>
+          <button class="jt-mode" data-mode="scale">Scale</button>
+        </div>
+      </div>
+
+      <div class="jt-group jt-selected" id="jtSelectedGroup">
+        <div class="jt-label">Selected Block</div>
+        <div class="jt-empty" id="jtEmptyMsg">No block selected yet — grab one in the scene, or click a block.</div>
+        <div class="jt-editor" id="jtEditor" style="display:none">
+          <div class="jt-edit-row">
+            <span>Rotation</span>
+            <input type="range" id="jtRotate" min="0" max="360" value="0">
+          </div>
+          <div class="jt-edit-row">
+            <span>Scale</span>
+            <input type="range" id="jtScale" min="50" max="200" value="100">
+          </div>
+          <div class="jt-edit-actions">
+            <button class="jt-btn" id="jtDuplicate">Duplicate</button>
+            <button class="jt-btn jt-btn-danger" id="jtDelete">Delete</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="jt-btn jt-btn-reset" id="jtReset">Reset Scene</button>
+    </div>
+  </div>
+</div>
+
+<!-- ---------- JARVIS USAGE GUIDE MODAL ---------- -->
+<div class="jarvis-guide" id="jarvisGuide">
+  <div class="jg-card">
+    <div class="jg-card-head">
+      <span>How Jarvis Works</span>
+      <button class="jg-close" id="jarvisGuideClose">&times;</button>
+    </div>
+    <div class="jg-card-body">
+      <div class="jg-step">
+        <div class="jg-step-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12V5a2 2 0 1 1 4 0v6"/><path d="M13 11V4a2 2 0 1 1 4 0v7"/><path d="M17 11.5V7a2 2 0 1 1 4 0v7c0 4-2 8-7 8h-1c-4 0-6-2-7.5-4.5L3 14a1.8 1.8 0 0 1 3-2l2 2"/></svg></div>
+        <div>
+          <h4>Point</h4>
+          <p>Hold your hand up so the camera can see it. Move your index finger — it drives the cursor inside the 3D scene.</p>
+        </div>
+      </div>
+      <div class="jg-step">
+        <div class="jg-step-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3"/><path d="M12 12 20 20"/><path d="M9 3v3"/></svg></div>
+        <div>
+          <h4>Pinch to Grab</h4>
+          <p>Touch your thumb and index finger together over a block to grab it. Move your hand to drag it across the grid, then release the pinch to drop it. Blocks snap to the grid and stack on top of each other automatically, so you can fit them together.</p>
+        </div>
+      </div>
+      <div class="jg-step">
+        <div class="jg-step-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9 9l6 6M15 9l-6 6"/></svg></div>
+        <div>
+          <h4>Fist to Delete</h4>
+          <p>Curl all your fingers into a fist and hold it over a block for a moment to remove it from the scene.</p>
+        </div>
+      </div>
+      <div class="jg-step">
+        <div class="jg-step-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4z"/><path d="M14 4h6v6h-6z"/><path d="M4 14h6v6H4z"/><path d="M14 14h6v6h-6z"/></svg></div>
+        <div>
+          <h4>Edit Everything</h4>
+          <p>Switch Gesture Mode to Rotate or Scale, then pinch-drag a block to spin or resize it. Or select a block and use the sliders, colour palette, duplicate and delete buttons on the right for precise control.</p>
+        </div>
+      </div>
+      <div class="jg-note">No camera, or don't want to use one? Click and drag with your mouse instead — it works exactly the same way.</div>
+    </div>
+    <button class="jt-btn jt-btn-reset jg-start" id="jarvisGuideStart">Got it, let's build</button>
+  </div>
+</div>
+
+<div class="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-inner">
+    <div class="hero-eyebrow"><div class="line"></div><span class="label">Full Stack Developer</span></div>
+    <h1>Building digital<br>experiences with <em>precision</em></h1>
+    <p>I design and ship complete web applications — from database to deployment — using Node.js, Express, and Supabase. Every project, built to last.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-fill">View Projects →</a>
+      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">3+</div><div class="stat-label">Shipped Projects</div></div>
+      <div><div class="stat-num">3</div><div class="stat-label">Deploy Platforms</div></div>
+      <div><div class="stat-num">100%</div><div class="stat-label">Full Stack</div></div>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="section-head reveal">
+    <span class="label">About</span>
+    <h2>Who <em>I am</em></h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I'm <strong>Anand</strong>, a full stack developer who builds and ships complete web applications — from database schema to deployed production app.</p>
+      <p>My usual stack: <strong>Node.js / Express</strong> backends, <strong>Supabase</strong> (PostgreSQL + Auth) for data and auth, and clean, purposeful frontends. I deploy across <strong>Hugging Face Spaces (Docker)</strong>, <strong>Render</strong>, and <strong>Vercel</strong> depending on what the project needs.</p>
+      <p>I like working iteratively — targeted fixes over full rebuilds, real debugging over guesswork.</p>
+    </div>
+    <div class="about-card reveal">
+      <div class="about-card-row"><span class="k">Role</span><span class="v">Full Stack Developer</span></div>
+      <div class="about-card-row"><span class="k">Core Stack</span><span class="v">Node.js · Supabase</span></div>
+      <div class="about-card-row"><span class="k">Deploys</span><span class="v">Render · Vercel · HF Spaces</span></div>
+      <div class="about-card-row"><span class="k">Status</span><span class="v">Open to Work</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-head reveal">
+    <span class="label">Skills</span>
+    <h2>My <em>toolkit</em></h2>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="skill-card">
+      <div class="num">01</div>
+      <h3>Backend</h3>
+      <div class="skill-tags"><span>Node.js</span><span>Express</span><span>REST APIs</span><span>JWT Auth</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="num">02</div>
+      <h3>Database</h3>
+      <div class="skill-tags"><span>Supabase</span><span>PostgreSQL</span><span>RLS Policies</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="num">03</div>
+      <h3>Frontend</h3>
+      <div class="skill-tags"><span>HTML/CSS</span><span>JavaScript</span><span>Tailwind</span><span>Glassmorphism UI</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="num">04</div>
+      <h3>DevOps</h3>
+      <div class="skill-tags"><span>Docker</span><span>Hugging Face Spaces</span><span>Render</span><span>Vercel</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="num">05</div>
+      <h3>Security</h3>
+      <div class="skill-tags"><span>CSRF Protection</span><span>Rate Limiting</span><span>Session Guards</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="num">06</div>
+      <h3>Automation</h3>
+      <div class="skill-tags"><span>Instagram API</span><span>Telegram Bots</span><span>AI Chat Integration</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-head reveal">
+    <span class="label">Projects</span>
+    <h2>Selected <em>work</em></h2>
+  </div>
+  <div class="project-list reveal">
+    <a href="https://anandyt-ums-laxmannagar.hf.space/" target="_blank" rel="noopener" class="project-card">
+      <div class="project-num">01</div>
+      <div class="project-info">
+        <h3>UMS Laxman Nagar</h3>
+        <p>College management system with role-based portals for student, teacher, and admin — OTP email verification, CSRF-protected sessions, deployed via Docker on Hugging Face Spaces.</p>
+        <div class="project-stack"><span>Node.js</span><span>Supabase</span><span>Docker</span></div>
+      </div>
+      <div class="project-arrow">↗</div>
+    </a>
+    <a href="https://inotes-sentinal.onrender.com/" target="_blank" rel="noopener" class="project-card">
+      <div class="project-num">02</div>
+      <div class="project-info">
+        <h3>SENTINEL iNOTES</h3>
+        <p>Study notes platform with a Telegram admin bot, custom CAPTCHA, brute-force auto-ban with alerts, and a Free vs VIP access model.</p>
+        <div class="project-stack"><span>Telegraf</span><span>Supabase</span><span>Vercel</span></div>
+      </div>
+      <div class="project-arrow">↗</div>
+    </a>
+    <div class="project-card">
+      <div class="project-num">03</div>
+      <div class="project-info">
+        <h3>Instagram Auto Bot</h3>
+        <p>Automation suite for Instagram — reel/video and profile downloader, AI chat replies, auto music send, and scheduled auto like, follow, comment, and DM workflows.</p>
+        <div class="project-stack"><span>Node.js</span><span>Instagram API</span></div>
+      </div>
+      <div class="project-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-inner reveal">
+    <span class="label">Contact</span>
+    <h2>Let's build something <em>that ships</em></h2>
+    <p>Got a project in mind? I'd love to hear about it.</p>
+    <div class="contact-links">
+      <a href="mailto:contact@anandapi.in" class="btn btn-fill">Send an Email</a>
+      <a href="https://www.instagram.com/desi_anand_yt/" class="btn btn-outline">Instaram</a>
+      <a href="#" class="btn btn-outline">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Designed &amp; built by <span class="gold">Anand</span> — © 2026
+</footer>
+
+<div class="chat-fab" id="chatFab">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  <div class="fab-badge"></div>
+</div>
+
+<div class="chat-window" id="chatWindow">
+  <div class="chat-head">
+    <div class="chat-head-info">
+      <div class="chat-avatar">A</div>
+      <div>
+        <div class="ch-name">Ask about Anand</div>
+        <div class="ch-status"><span class="dp"></span>Usually replies instantly</div>
+      </div>
+    </div>
+    <div class="chat-close" id="chatClose">✕</div>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="msg bot">Hi! I can answer quick questions about Anand's work, stack, or projects. Try one below, or type your own.</div>
+  </div>
+  <div class="chat-suggestions" id="chatSuggestions">
+    <div class="cs-item" data-q="stack">What's Anand's tech stack?</div>
+    <div class="cs-item" data-q="projects">What projects has he built?</div>
+    <div class="cs-item" data-q="hire">Is he available for work?</div>
+    <div class="cs-item" data-q="contact">How do I contact him?</div>
+  </div>
+  <div class="chat-input-row">
+    <input type="text" class="chat-input" id="chatInput" placeholder="Type a question...">
+    <button class="chat-send" id="chatSend">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// subtle 3D hero touch: soft floating gold particles, slow drift, no interaction required
+(function(){
+  const canvas = document.getElementById('hero-canvas');
+  const heroEl = document.querySelector('.hero');
+  let W = heroEl.clientWidth, H = heroEl.clientHeight;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(50, W/H, 1, 800);
+  camera.position.z = 260;
+
+  const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+  renderer.setSize(W, H, true);
+
+  const COUNT = 60;
+  const positions = new Float32Array(COUNT*3);
+  const speeds = [];
+  for(let i=0;i<COUNT;i++){
+    positions[i*3]   = (Math.random()-0.5) * 340;
+    positions[i*3+1] = (Math.random()-0.5) * 260;
+    positions[i*3+2] = (Math.random()-0.5) * 160;
+    speeds.push({y:0.06+Math.random()*0.08, x:(Math.random()-0.5)*0.03});
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(positions,3));
+
+  const mat = new THREE.PointsMaterial({
+    color: 0xC0A070,
+    size: 3.2,
+    transparent:true,
+    opacity:0.55,
+    sizeAttenuation:true
+  });
+  const points = new THREE.Points(geo, mat);
+  scene.add(points);
+
+  // a few larger soft "orb" points for depth
+  const orbGeo = new THREE.BufferGeometry();
+  const orbCount = 8;
+  const orbPos = new Float32Array(orbCount*3);
+  for(let i=0;i<orbCount;i++){
+    orbPos[i*3]   = (Math.random()-0.5) * 300;
+    orbPos[i*3+1] = (Math.random()-0.5) * 220;
+    orbPos[i*3+2] = (Math.random()-0.5) * 100 - 60;
+  }
+  orbGeo.setAttribute('position', new THREE.BufferAttribute(orbPos,3));
+  const orbMat = new THREE.PointsMaterial({ color:0xE8D9C0, size:14, transparent:true, opacity:0.25, sizeAttenuation:true });
+  const orbs = new THREE.Points(orbGeo, orbMat);
+  scene.add(orbs);
+
+  function animate(){
+    requestAnimationFrame(animate);
+    const posAttr = geo.attributes.position;
+    for(let i=0;i<COUNT;i++){
+      posAttr.array[i*3+1] += speeds[i].y * 0.15;
+      posAttr.array[i*3] += speeds[i].x * 0.1;
+      if (posAttr.array[i*3+1] > 140) posAttr.array[i*3+1] = -140;
+    }
+    posAttr.needsUpdate = true;
+    points.rotation.y += 0.0006;
+    orbs.rotation.y += 0.0003;
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  window.addEventListener('resize', () => {
+    W = heroEl.clientWidth; H = heroEl.clientHeight;
+    camera.aspect = W/H;
+    camera.updateProjectionMatrix();
+    renderer.setSize(W, H, true);
+  });
+})();
+
+// scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      io.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => io.observe(el));
+
+// nav shadow on scroll
+const navEl = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  navEl.style.boxShadow = window.scrollY > 40 ? '0 4px 20px rgba(0,0,0,0.04)' : 'none';
+});
+
+// ---------- MENU BUTTON ----------
+(function(){
+  const menuBtn = document.getElementById('menuBtn');
+  const menuPanel = document.getElementById('menuPanel');
+
+  function closeMenu(){
+    menuBtn.classList.remove('open');
+    menuPanel.classList.remove('show');
+  }
+  function toggleMenu(){
+    menuBtn.classList.toggle('open');
+    menuPanel.classList.toggle('show');
+  }
+
+  menuBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleMenu(); });
+
+  menuPanel.querySelectorAll('[data-scroll]').forEach(item => {
+    item.addEventListener('click', () => {
+      const id = item.dataset.scroll;
+      const target = document.getElementById(id);
+      if (target){
+        window.scrollTo({ top: target.offsetTop - 70, behavior:'smooth' });
+      }
+      closeMenu();
+    });
+  });
+
+  document.getElementById('menuChatOpen').addEventListener('click', () => {
+    closeMenu();
+    openChat();
+  });
+
+  document.getElementById('menuJarvisOpen').addEventListener('click', () => {
+    closeMenu();
+    if (window.openJarvis) window.openJarvis();
+  });
+
+  document.addEventListener('click', (e) => {
+    const musicItem = document.getElementById('menuMusicItem');
+    const musicPanel = document.getElementById('musicPanel');
+    const clickedInsideMusic = (musicItem && musicItem.contains(e.target)) || (musicPanel && musicPanel.contains(e.target));
+    if (!menuPanel.contains(e.target) && !menuBtn.contains(e.target) && !clickedInsideMusic){
+      closeMenu();
+    }
+  });
+})();
+
+// ---------- AMBIENT MUSIC ENGINE (Web Audio API, no external files) ----------
+// Each sound (birds/rain/ocean/water/wind) can now play independently, with
+// its own volume, alongside a universal master on/off switch in the menu.
+(function(){
+  const menuMusicItem = document.getElementById('menuMusicItem');
+  const masterToggle = document.getElementById('musicMasterToggle');
+  const musicPanel = document.getElementById('musicPanel');
+  const masterVolSlider = document.getElementById('mpVolume');
+  const soundRows = document.querySelectorAll('.mp-sound');
+  const powerBtns = document.querySelectorAll('.mp-power');
+  const volSliders = document.querySelectorAll('.mp-vol-slider');
+
+  let audioCtx = null;
+  let masterGain = null;
+
+  const state = {
+    birds: { playing:false, nodes:[], trackGain:null, volume:55 },
+    rain:  { playing:false, nodes:[], trackGain:null, volume:55 },
+    ocean: { playing:false, nodes:[], trackGain:null, volume:55 },
+    water: { playing:false, nodes:[], trackGain:null, volume:55 },
+    wind:  { playing:false, nodes:[], trackGain:null, volume:55 }
+  };
+
+  function ensureCtx(){
+    if (!audioCtx){
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = masterToggle.checked ? masterVolSlider.value / 100 : 0;
+      masterGain.connect(audioCtx.destination);
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  function makeNoiseBuffer(seconds){
+    const bufferSize = audioCtx.sampleRate * seconds;
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i=0;i<bufferSize;i++) data[i] = Math.random()*2-1;
+    return buffer;
+  }
+
+  function playRain(dest){
+    const src = audioCtx.createBufferSource();
+    src.buffer = makeNoiseBuffer(4);
+    src.loop = true;
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'highpass';
+    filter.frequency.value = 1200;
+    const filter2 = audioCtx.createBiquadFilter();
+    filter2.type = 'lowpass';
+    filter2.frequency.value = 6500;
+    const gain = audioCtx.createGain();
+    gain.gain.value = 0.5;
+    src.connect(filter); filter.connect(filter2); filter2.connect(gain); gain.connect(dest);
+    src.start();
+    return [src, filter, filter2, gain];
+  }
+
+  function playOcean(dest){
+    const src = audioCtx.createBufferSource();
+    src.buffer = makeNoiseBuffer(6);
+    src.loop = true;
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = 500;
+    const gain = audioCtx.createGain();
+    gain.gain.value = 0.6;
+    const lfo = audioCtx.createOscillator();
+    lfo.frequency.value = 0.12;
+    const lfoGain = audioCtx.createGain();
+    lfoGain.gain.value = 0.35;
+    lfo.connect(lfoGain); lfoGain.connect(gain.gain);
+    src.connect(filter); filter.connect(gain); gain.connect(dest);
+    src.start(); lfo.start();
+    return [src, filter, gain, lfo, lfoGain];
+  }
+
+  function playWater(dest){
+    const src = audioCtx.createBufferSource();
+    src.buffer = makeNoiseBuffer(3);
+    src.loop = true;
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.value = 1800;
+    filter.Q.value = 0.6;
+    const gain = audioCtx.createGain();
+    gain.gain.value = 0.45;
+    const lfo = audioCtx.createOscillator();
+    lfo.frequency.value = 0.5;
+    const lfoGain = audioCtx.createGain();
+    lfoGain.gain.value = 400;
+    lfo.connect(lfoGain); lfoGain.connect(filter.frequency);
+    src.connect(filter); filter.connect(gain); gain.connect(dest);
+    src.start(); lfo.start();
+    return [src, filter, gain, lfo, lfoGain];
+  }
+
+  function playWind(dest){
+    const src = audioCtx.createBufferSource();
+    src.buffer = makeNoiseBuffer(5);
+    src.loop = true;
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = 700;
+    const gain = audioCtx.createGain();
+    gain.gain.value = 0.4;
+    const lfo = audioCtx.createOscillator();
+    lfo.frequency.value = 0.08;
+    const lfoGain = audioCtx.createGain();
+    lfoGain.gain.value = 300;
+    lfo.connect(lfoGain); lfoGain.connect(filter.frequency);
+    src.connect(filter); filter.connect(gain); gain.connect(dest);
+    src.start(); lfo.start();
+    return [src, filter, gain, lfo, lfoGain];
+  }
+
+  function playBirds(dest){
+    const masterBirdGain = audioCtx.createGain();
+    masterBirdGain.gain.value = 0.55;
+    masterBirdGain.connect(dest);
+
+    const hiss = audioCtx.createBufferSource();
+    hiss.buffer = makeNoiseBuffer(4);
+    hiss.loop = true;
+    const hissFilter = audioCtx.createBiquadFilter();
+    hissFilter.type = 'bandpass';
+    hissFilter.frequency.value = 3000;
+    hissFilter.Q.value = 0.4;
+    const hissGain = audioCtx.createGain();
+    hissGain.gain.value = 0.06;
+    hiss.connect(hissFilter); hissFilter.connect(hissGain); hissGain.connect(masterBirdGain);
+    hiss.start();
+
+    const nodes = [hiss, hissFilter, hissGain, masterBirdGain];
+
+    function chirp(){
+      if (!state.birds.playing) return;
+      const osc = audioCtx.createOscillator();
+      osc.type = 'sine';
+      const baseFreq = 1800 + Math.random()*1400;
+      osc.frequency.setValueAtTime(baseFreq, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(baseFreq*0.6, audioCtx.currentTime + 0.08);
+      osc.frequency.exponentialRampToValueAtTime(baseFreq*1.1, audioCtx.currentTime + 0.16);
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0, audioCtx.currentTime);
+      g.gain.linearRampToValueAtTime(0.18, audioCtx.currentTime + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2);
+      osc.connect(g); g.connect(masterBirdGain);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.25);
+      state.birds.nodes.push(osc, g);
+
+      const nextDelay = 400 + Math.random()*2200;
+      setTimeout(chirp, nextDelay);
+    }
+    setTimeout(chirp, 300);
+
+    return nodes;
+  }
+
+  const generators = { rain:playRain, ocean:playOcean, water:playWater, wind:playWind, birds:playBirds };
+
+  function updateRowUI(name){
+    const row = document.querySelector('.mp-sound[data-sound="' + name + '"]');
+    if (row) row.classList.toggle('playing', state[name].playing);
+  }
+
+  const FADE = 0.7; // seconds — smooth fade so sounds never pop/click in or out
+
+  function startSound(name){
+    ensureCtx();
+    const s = state[name];
+    if (s.playing) return;
+    const now = audioCtx.currentTime;
+    const trackGain = audioCtx.createGain();
+    trackGain.gain.setValueAtTime(0, now);
+    trackGain.gain.linearRampToValueAtTime(s.volume / 100, now + FADE);
+    trackGain.connect(masterGain);
+    s.trackGain = trackGain;
+    s.nodes = generators[name](trackGain);
+    s.playing = true;
+    updateRowUI(name);
+  }
+
+  function stopSound(name){
+    const s = state[name];
+    if (!s.playing) return;
+    const nodesToStop = s.nodes;
+    const trackGainToStop = s.trackGain;
+    const now = audioCtx.currentTime;
+    trackGainToStop.gain.cancelScheduledValues(now);
+    trackGainToStop.gain.setValueAtTime(trackGainToStop.gain.value, now);
+    trackGainToStop.gain.linearRampToValueAtTime(0, now + FADE);
+    setTimeout(() => {
+      nodesToStop.forEach(n => {
+        try{ if (n.stop) n.stop(); }catch(e){}
+        try{ n.disconnect(); }catch(e){}
+      });
+      try{ trackGainToStop.disconnect(); }catch(e){}
+    }, FADE * 1000 + 60);
+    s.nodes = [];
+    s.trackGain = null;
+    s.playing = false;
+    updateRowUI(name);
+  }
+
+  function toggleSound(name){
+    state[name].playing ? stopSound(name) : startSound(name);
+  }
+
+  // Individual per-sound power buttons — turn that specific sound off/on
+  powerBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleSound(btn.dataset.sound);
+      if (!masterToggle.checked){
+        masterToggle.checked = true;
+        ensureCtx();
+        const now = audioCtx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+        masterGain.gain.linearRampToValueAtTime(masterVolSlider.value / 100, now + FADE);
+      }
+    });
+  });
+
+  // Per-sound volume sliders — adjust how loud each individual sound is, smoothly (no zipper noise)
+  volSliders.forEach(slider => {
+    slider.addEventListener('input', () => {
+      const name = slider.dataset.sound;
+      const s = state[name];
+      s.volume = slider.value;
+      if (s.trackGain){
+        const now = audioCtx.currentTime;
+        s.trackGain.gain.cancelScheduledValues(now);
+        s.trackGain.gain.setTargetAtTime(slider.value / 100, now, 0.05);
+      }
+    });
+  });
+
+  // Master volume — scales everything currently playing, smoothly
+  masterVolSlider.addEventListener('input', () => {
+    if (masterGain && masterToggle.checked){
+      const now = audioCtx.currentTime;
+      masterGain.gain.cancelScheduledValues(now);
+      masterGain.gain.setTargetAtTime(masterVolSlider.value / 100, now, 0.05);
+    }
+  });
+
+  // Universal master toggle in the menu — one switch to enable/disable all ambient sound, with a smooth crossfade
+  masterToggle.addEventListener('change', (e) => {
+    ensureCtx();
+    const now = audioCtx.currentTime;
+    masterGain.gain.cancelScheduledValues(now);
+    masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+    if (masterToggle.checked){
+      masterGain.gain.linearRampToValueAtTime(masterVolSlider.value / 100, now + FADE);
+    } else {
+      masterGain.gain.linearRampToValueAtTime(0, now + FADE);
+    }
+  });
+
+  function openMusicPanel(){
+    musicPanel.classList.add('show');
+    menuMusicItem.classList.add('open');
+  }
+  function closeMusicPanel(){
+    musicPanel.classList.remove('show');
+    menuMusicItem.classList.remove('open');
+  }
+  function toggleMusicPanel(){
+    musicPanel.classList.contains('show') ? closeMusicPanel() : openMusicPanel();
+  }
+
+  // Clicking the Music row (not the toggle switch) opens the sound/volume panel
+  menuMusicItem.addEventListener('click', (e) => {
+    if (e.target.closest('.mi-toggle')) return;
+    e.stopPropagation();
+    toggleMusicPanel();
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!musicPanel.contains(e.target) && !menuMusicItem.contains(e.target)){
+      closeMusicPanel();
+    }
+  });
+})();
+
+// ---------- AI CHAT WIDGET ----------
+(function(){
+  const chatFab = document.getElementById('chatFab');
+  const chatWindow = document.getElementById('chatWindow');
+  const chatClose = document.getElementById('chatClose');
+  const chatBody = document.getElementById('chatBody');
+  const chatInput = document.getElementById('chatInput');
+  const chatSend = document.getElementById('chatSend');
+  const chatSuggestions = document.getElementById('chatSuggestions');
+  let opened = false;
+
+  window.openChat = function(){
+    chatWindow.classList.add('show');
+    chatFab.classList.add('hide-badge');
+    if (!opened){ opened = true; setTimeout(() => chatInput.focus(), 300); }
+  };
+  function closeChatFn(){ chatWindow.classList.remove('show'); }
+
+  chatFab.addEventListener('click', () => {
+    chatWindow.classList.contains('show') ? closeChatFn() : window.openChat();
+  });
+  chatClose.addEventListener('click', closeChatFn);
+
+  const KB = [
+    { keys:['stack','tech','technology','use kya','kya use'],
+      a:"Anand mainly works with Node.js and Express on the backend, Supabase (PostgreSQL + Auth) for data, and clean HTML/JS/Tailwind frontends. He deploys on Render, Vercel, and Hugging Face Spaces depending on the project." },
+    { keys:['project','projects','work','portfolio','built','banaya'],
+      a:"Yes He Always Available For You,His main shipped projects: UMS Laxman Nagar (a college management system with role-based portals), SENTINEL iNOTES (a study notes platform with a Telegram bot), and an Instagram automation bot. You can see the live ones in the Projects section above." },
+    { keys:['hire','available','work karega','job','freelance','open to'],
+      a:"Yes, he's currently open to work! Best way to reach out is through the contact section below, or drop an email directly." },
+    { keys:['contact','email','reach','message','baat'],
+      a:"You can reach Anand through the Contact section on this page — there's an email link and social links there. Scroll down or click Contact in the menu." },
+    { keys:['skill','skills','expertise','kaam aata'],
+      a:"His core skills span backend (Node.js, Express, JWT auth), databases (Supabase, PostgreSQL, RLS), DevOps (Docker, Render, Vercel, HF Spaces), and security (CSRF protection, rate limiting). Check the Skills section for the full breakdown." },
+    { keys:['deploy','hosting','host kaha'],
+      a:"He deploys across three platforms depending on the project: Hugging Face Spaces (via Docker), Render, and Vercel." },
+    { keys:['who','anand kaun','about'],
+      a:"Anand is a full stack developer who builds and ships complete web apps end-to-end — from database design to production deployment." },
+    { keys:['hi','hello','hey','namaste','hii'],
+      a:"Hey there! Ask me anything about Anand's work, stack, or how to get in touch." }
+  ];
+
+  function findAnswer(text){
+    const t = text.toLowerCase();
+    for (const entry of KB){
+      if (entry.keys.some(k => t.includes(k))) return entry.a;
+    }
+    return "I don't have a specific answer for that, but you can reach Anand directly through the Contact section below for anything specific.";
+  }
+
+  function addMsg(text, who){
+    const div = document.createElement('div');
+    div.className = 'msg ' + who;
+    div.textContent = text;
+    chatBody.appendChild(div);
+    chatBody.scrollTop = chatBody.scrollHeight;
+    return div;
+  }
+
+  function showTyping(){
+    const div = document.createElement('div');
+    div.className = 'msg bot typing';
+    div.innerHTML = '<span></span><span></span><span></span>';
+    chatBody.appendChild(div);
+    chatBody.scrollTop = chatBody.scrollHeight;
+    return div;
+  }
+
+  function handleUserMessage(text){
+    if (!text.trim()) return;
+    addMsg(text, 'user');
+    chatInput.value = '';
+    chatSuggestions.classList.add('hide');
+    const typingEl = showTyping();
+    const delay = 500 + Math.random()*400;
+    setTimeout(() => {
+      typingEl.remove();
+      addMsg(findAnswer(text), 'bot');
+    }, delay);
+  }
+
+  chatSend.addEventListener('click', () => handleUserMessage(chatInput.value));
+  chatInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') handleUserMessage(chatInput.value);
+  });
+  chatSuggestions.querySelectorAll('.cs-item').forEach(item => {
+    item.addEventListener('click', () => handleUserMessage(item.textContent));
+  });
+})();
+</script>
+
+<script>
+// ---------- JARVIS: HAND-GESTURE 3D BLOCK BUILDER ----------
+(function(){
+  const overlay = document.getElementById('jarvisOverlay');
+  const closeBtn = document.getElementById('jarvisCloseBtn');
+  const guideBtn = document.getElementById('jarvisGuideBtn');
+  const guide = document.getElementById('jarvisGuide');
+  const guideClose = document.getElementById('jarvisGuideClose');
+  const guideStart = document.getElementById('jarvisGuideStart');
+  const sceneCanvas = document.getElementById('jarvisScene');
+  const scenePane = document.querySelector('.jarvis-scene-pane');
+  const video = document.getElementById('jarvisVideo');
+  const handCanvas = document.getElementById('jarvisHandCanvas');
+  const camStatus = document.getElementById('jarvisCamStatus');
+  const jgHand = document.getElementById('jgHand');
+  const jgGesture = document.getElementById('jgGesture');
+  const sceneHint = document.getElementById('jarvisSceneHint');
+
+  const shapeBtns = document.querySelectorAll('.jt-shape');
+  const colorWrap = document.getElementById('jtColors');
+  const modeBtns = document.querySelectorAll('.jt-mode');
+  const addBtn = document.getElementById('jtAddBlock');
+  const jtEmptyMsg = document.getElementById('jtEmptyMsg');
+  const jtEditor = document.getElementById('jtEditor');
+  const jtRotate = document.getElementById('jtRotate');
+  const jtScale = document.getElementById('jtScale');
+  const jtDuplicate = document.getElementById('jtDuplicate');
+  const jtDelete = document.getElementById('jtDelete');
+  const jtReset = document.getElementById('jtReset');
+
+  const jgShapeGrid = document.getElementById('jgShapeGrid');
+  const jgColorGrid = document.getElementById('jgColorGrid');
+
+  // Shared shape definitions (icon markup mirrors the .jt-shape buttons)
+  // so the mouse toolbar and the in-scene gesture picker always agree.
+  const SHAPE_DEFS = [
+    { id:'cube', svg:'<path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="M3 7l9 5 9-5"/><path d="M12 12v10"/>' },
+    { id:'sphere', svg:'<circle cx="12" cy="12" r="9"/><path d="M3 12c3-3 15-3 18 0"/><path d="M12 3c-3 3-3 15 0 18"/>' },
+    { id:'cylinder', svg:'<ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v14a7 3 0 0 0 14 0V5"/>' },
+    { id:'cone', svg:'<path d="M12 2 20 20H4L12 2Z"/><ellipse cx="12" cy="20" rx="8" ry="2"/>' }
+  ];
+
+  const PALETTE = ['#9E7D4E','#C0A070','#E8D9C0','#7A9E8E','#5E85A8','#B8677A','#D9A441','#6C6F93','#8F5E4E','#4E6B5E','#C9C1B2','#F4EFE6'];
+  let currentColor = PALETTE[0];
+  let currentShape = 'cube';
+  let currentMode = 'move';
+
+  // ----- state -----
+  const BLOCK_H = 0.9;
+  const GRID_MIN = -5, GRID_MAX = 5;
+  let jarvisActive = false;
+  let sceneReady = false;
+  let scene, camera, renderer, raycaster, groundPlane;
+  let placeGhostGroup, placeGhostRing, placeGhostFill;
+  const blocks = []; // { mesh, shape, gx, gy, gz, colorHex, rotY, scaleF }
+  let selectedBlock = null;
+  let draggingBlock = null;
+  let dragStartNdc = null;
+  let dragStartRotY = 0;
+  let dragStartScale = 1;
+
+  // camera orbit
+  let camRadius = 11, camTheta = 0.78, camPhi = 1.0;
+  const camTarget = new (window.THREE ? THREE.Vector3 : Object)(0, 1.4, 0);
+  let orbiting = false, lastOrbitX = 0, lastOrbitY = 0;
+
+  // pointer (unified mouse + hand)
+  let ptr = { ndcX:0, ndcY:0, pinch:false, fist:false, palmOpen:false, palmNdcX:0, palmNdcY:0 };
+  let prevPinch = false;
+  let mouseDown = false;
+
+  // fist-hold-to-delete tracking
+  let fistTargetBlock = null, fistHoldStart = 0;
+  const FIST_DELETE_MS = 850;
+
+  // palm-hold-to-place tracking
+  let palmHoldStart = 0, palmHoldActive = false, palmPlaced = false;
+  const PALM_PLACE_MS = 2000;
+
+  // ---------- helpers ----------
+  function gridToWorld(gx, gy, gz){
+    return new THREE.Vector3(gx, gy*BLOCK_H + BLOCK_H/2, gz);
+  }
+  function clampGrid(v){ return Math.max(GRID_MIN, Math.min(GRID_MAX, v)); }
+  function stackCountAt(gx, gz, exclude){
+    let c = 0;
+    blocks.forEach(b => { if (b !== exclude && b.gx === gx && b.gz === gz) c++; });
+    return c;
+  }
+
+  function makeGeometry(shape){
+    if (shape === 'sphere') return new THREE.SphereGeometry(0.48, 22, 16);
+    if (shape === 'cylinder') return new THREE.CylinderGeometry(0.48, 0.48, 0.85, 22);
+    if (shape === 'cone') return new THREE.ConeGeometry(0.55, 0.9, 22);
+    return new THREE.BoxGeometry(0.86, 0.86, 0.86);
+  }
+
+  function addBlock(shape, colorHex, gx, gz){
+    const gy = stackCountAt(gx, gz);
+    const geo = makeGeometry(shape);
+    const mat = new THREE.MeshStandardMaterial({ color:new THREE.Color(colorHex), roughness:0.45, metalness:0.18 });
+    const mesh = new THREE.Mesh(geo, mat);
+    const pos = gridToWorld(gx, gy, gz);
+    mesh.position.copy(pos);
+    scene.add(mesh);
+    const data = { mesh, shape, gx, gy, gz, colorHex, rotY:0, scaleF:1 };
+    mesh.userData.blockData = data;
+    blocks.push(data);
+    selectBlock(data);
+    return data;
+  }
+
+  function removeBlock(data){
+    scene.remove(data.mesh);
+    data.mesh.geometry.dispose();
+    data.mesh.material.dispose();
+    const i = blocks.indexOf(data);
+    if (i > -1) blocks.splice(i, 1);
+    if (selectedBlock === data) deselectBlock();
+    if (draggingBlock === data) draggingBlock = null;
+  }
+
+  function selectBlock(data){
+    selectedBlock = data;
+    jtEmptyMsg.style.display = 'none';
+    jtEditor.style.display = 'flex';
+    jtRotate.value = Math.round((data.rotY * 180 / Math.PI) % 360);
+    jtScale.value = Math.round(data.scaleF * 100);
+  }
+  function deselectBlock(){
+    selectedBlock = null;
+    jtEmptyMsg.style.display = 'block';
+    jtEditor.style.display = 'none';
+  }
+
+  // ---------- three.js scene ----------
+  function initSceneOnce(){
+    if (sceneReady) return;
+    sceneReady = true;
+
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b0f13);
+    scene.fog = new THREE.Fog(0x0b0f13, 14, 26);
+
+    camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+
+    renderer = new THREE.WebGLRenderer({ canvas:sceneCanvas, antialias:true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+    const ambient = new THREE.AmbientLight(0xffffff, 0.55);
+    scene.add(ambient);
+    const dir = new THREE.DirectionalLight(0xfff3e0, 0.9);
+    dir.position.set(6, 10, 4);
+    scene.add(dir);
+    const gold = new THREE.PointLight(0x9e7d4e, 0.7, 30);
+    gold.position.set(-6, 4, -4);
+    scene.add(gold);
+
+    const grid = new THREE.GridHelper(12, 12, 0x9e7d4e, 0x2a2620);
+    grid.material.opacity = 0.35;
+    grid.material.transparent = true;
+    scene.add(grid);
+
+    // Placement ghost marker: a flat ring on the ground showing where a
+    // palm-hold will place a block, plus a radial "fill" disc that grows
+    // as the hold progresses. Created once, hidden by default, then just
+    // repositioned/rescaled every frame — cheap on phone GPUs.
+    placeGhostGroup = new THREE.Group();
+    const ghostRingGeo = new THREE.RingGeometry(0.5, 0.58, 28);
+    const ghostRingMat = new THREE.MeshBasicMaterial({ color:0xE8D9C0, transparent:true, opacity:0.55, side:THREE.DoubleSide });
+    placeGhostRing = new THREE.Mesh(ghostRingGeo, ghostRingMat);
+    placeGhostRing.rotation.x = -Math.PI/2;
+    placeGhostGroup.add(placeGhostRing);
+
+    const ghostFillGeo = new THREE.RingGeometry(0.001, 0.46, 28, 1, 0, 0.001);
+    const ghostFillMat = new THREE.MeshBasicMaterial({ color:0x9e7d4e, transparent:true, opacity:0.75, side:THREE.DoubleSide });
+    placeGhostFill = new THREE.Mesh(ghostFillGeo, ghostFillMat);
+    placeGhostFill.rotation.x = -Math.PI/2;
+    placeGhostFill.position.y = 0.01;
+    placeGhostGroup.add(placeGhostFill);
+
+    placeGhostGroup.visible = false;
+    scene.add(placeGhostGroup);
+
+    raycaster = new THREE.Raycaster();
+    groundPlane = new THREE.Plane(new THREE.Vector3(0,1,0), 0);
+
+    updateCameraPosition();
+    sizeRenderer();
+    animate();
+  }
+
+  function updateCameraPosition(){
+    if (!camera) return;
+    const x = camTarget.x + camRadius * Math.sin(camPhi) * Math.sin(camTheta);
+    const y = camTarget.y + camRadius * Math.cos(camPhi);
+    const z = camTarget.z + camRadius * Math.sin(camPhi) * Math.cos(camTheta);
+    camera.position.set(x, y, z);
+    camera.lookAt(camTarget);
+  }
+
+  function sizeRenderer(){
+    if (!renderer || !scenePane) return;
+    const w = scenePane.clientWidth || 800;
+    const h = scenePane.clientHeight || 600;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / Math.max(h, 1);
+    camera.updateProjectionMatrix();
+  }
+
+  function animate(){
+    if (!sceneReady) return;
+    requestAnimationFrame(animate);
+    if (!jarvisActive) return;
+    processPointer();
+    processGesturePicking();
+    renderer.render(scene, camera);
+  }
+
+  // ---------- pointer / gesture logic (shared by mouse + hand) ----------
+  function ndcFromEvent(e){
+    const rect = sceneCanvas.getBoundingClientRect();
+    return {
+      x: ((e.clientX - rect.left) / rect.width) * 2 - 1,
+      y: -(((e.clientY - rect.top) / rect.height) * 2 - 1)
+    };
+  }
+
+  function raycastGround(ndcX, ndcY){
+    raycaster.setFromCamera({ x:ndcX, y:ndcY }, camera);
+    const out = new THREE.Vector3();
+    raycaster.ray.intersectPlane(groundPlane, out);
+    return out;
+  }
+
+  function raycastBlocks(ndcX, ndcY){
+    raycaster.setFromCamera({ x:ndcX, y:ndcY }, camera);
+    const meshes = blocks.map(b => b.mesh);
+    const hits = raycaster.intersectObjects(meshes);
+    if (hits.length) return hits[0].object.userData.blockData;
+    return null;
+  }
+
+  // Converts a scene-space NDC coordinate to an actual screen pixel point,
+  // so hand-tracking (which only knows NDC) can be tested against real
+  // HTML overlay elements like the gesture pickers.
+  function screenPointFromNdc(ndcX, ndcY){
+    const rect = sceneCanvas.getBoundingClientRect();
+    return {
+      x: rect.left + (ndcX + 1) / 2 * rect.width,
+      y: rect.top + (1 - (ndcY + 1) / 2) * rect.height
+    };
+  }
+
+  // True when the given NDC point currently lands on one of the in-scene
+  // gesture picker panels (shape/colour). Used to make palm-hold-to-place
+  // and picker-hover mutually exclusive — without this, hovering a picker
+  // item with an open hand could simultaneously start a "place block on
+  // the ground behind the panel" hold, since both share the open-palm pose.
+  function isOverPickerPanel(ndcX, ndcY){
+    const sp = screenPointFromNdc(ndcX, ndcY);
+    const el = document.elementFromPoint(sp.x, sp.y);
+    return !!(el && el.closest && el.closest('.jg-picker'));
+  }
+
+  function processPointer(){
+    if (!scene) return;
+    const hoveredBlock = raycastBlocks(ptr.ndcX, ptr.ndcY);
+
+    // ----- fist-hold-to-delete -----
+    if (ptr.fist && hoveredBlock){
+      if (fistTargetBlock !== hoveredBlock){
+        fistTargetBlock = hoveredBlock;
+        fistHoldStart = performance.now();
+      }
+      const progress = Math.min(1, (performance.now() - fistHoldStart) / FIST_DELETE_MS);
+      hoveredBlock.mesh.material.emissive = new THREE.Color(0xC56B5D);
+      hoveredBlock.mesh.material.emissiveIntensity = progress * 0.9;
+      if (progress >= 1){
+        removeBlock(hoveredBlock);
+        fistTargetBlock = null;
+      }
+    } else {
+      if (fistTargetBlock){
+        fistTargetBlock.mesh.material.emissiveIntensity = 0;
+      }
+      fistTargetBlock = null;
+    }
+
+    // ----- pinch edge detection -----
+    const pinchStart = ptr.pinch && !prevPinch;
+    const pinchEnd = !ptr.pinch && prevPinch;
+
+    if (pinchStart && !ptr.fist){
+      if (hoveredBlock){
+        draggingBlock = hoveredBlock;
+        selectBlock(hoveredBlock);
+        dragStartNdc = { x:ptr.ndcX, y:ptr.ndcY };
+        dragStartRotY = hoveredBlock.rotY;
+        dragStartScale = hoveredBlock.scaleF;
+      }
+    }
+
+    if (ptr.pinch && draggingBlock && !ptr.fist){
+      if (currentMode === 'move'){
+        const p = raycastGround(ptr.ndcX, ptr.ndcY);
+        if (p){
+          const gx = clampGrid(Math.round(p.x));
+          const gz = clampGrid(Math.round(p.z));
+          const gy = stackCountAt(gx, gz, draggingBlock);
+          const target = gridToWorld(gx, gy, gz);
+          target.y += 0.18; // lift slightly while held
+          draggingBlock.mesh.position.lerp(target, 0.5);
+          draggingBlock._pendingGx = gx;
+          draggingBlock._pendingGy = gy;
+          draggingBlock._pendingGz = gz;
+        }
+      } else if (currentMode === 'rotate' && dragStartNdc){
+        const dx = ptr.ndcX - dragStartNdc.x;
+        draggingBlock.rotY = dragStartRotY + dx * 6;
+        draggingBlock.mesh.rotation.y = draggingBlock.rotY;
+        jtRotate.value = Math.round(((draggingBlock.rotY * 180 / Math.PI) % 360 + 360) % 360);
+      } else if (currentMode === 'scale' && dragStartNdc){
+        const dy = ptr.ndcY - dragStartNdc.y;
+        let s = dragStartScale + dy * 1.6;
+        s = Math.max(0.5, Math.min(2.0, s));
+        draggingBlock.scaleF = s;
+        draggingBlock.mesh.scale.setScalar(s);
+        jtScale.value = Math.round(s * 100);
+      }
+    }
+
+    if (pinchEnd && draggingBlock){
+      if (currentMode === 'move' && draggingBlock._pendingGx !== undefined){
+        draggingBlock.gx = draggingBlock._pendingGx;
+        draggingBlock.gy = draggingBlock._pendingGy;
+        draggingBlock.gz = draggingBlock._pendingGz;
+        draggingBlock.mesh.position.copy(gridToWorld(draggingBlock.gx, draggingBlock.gy, draggingBlock.gz));
+      }
+      draggingBlock = null;
+      dragStartNdc = null;
+    }
+
+    prevPinch = ptr.pinch;
+
+    // ----- open-palm-hold-to-place -----
+    // Only active when nothing is being dragged/deleted, no block sits
+    // right where the palm is pointing (placing "into" an existing block
+    // doesn't make sense — the user drags to reposition an existing one
+    // with pinch instead), AND the palm isn't currently hovering one of
+    // the in-scene gesture pickers. Both placement and picking share the
+    // open-palm pose, so without this check the very first frame a picker
+    // item is hovered would get immediately claimed as a placement hold
+    // instead, and the picker would never get a turn.
+    const hoveredForPlacement = raycastBlocks(ptr.palmNdcX, ptr.palmNdcY);
+    const overPicker = isOverPickerPanel(ptr.palmNdcX, ptr.palmNdcY) || isOverPickerPanel(ptr.ndcX, ptr.ndcY);
+    const canConsiderPlacement = ptr.palmOpen && !draggingBlock && !hoveredForPlacement && !overPicker;
+
+    if (canConsiderPlacement){
+      const p = raycastGround(ptr.palmNdcX, ptr.palmNdcY);
+      if (p){
+        const gx = clampGrid(Math.round(p.x));
+        const gz = clampGrid(Math.round(p.z));
+
+        if (!palmHoldActive){
+          palmHoldActive = true;
+          palmHoldStart = performance.now();
+          palmPlaced = false;
+        }
+
+        placeGhostGroup.visible = true;
+        placeGhostGroup.position.set(gx, 0.02, gz);
+
+        const progress = Math.min(1, (performance.now() - palmHoldStart) / PALM_PLACE_MS);
+        // rebuild the fill ring's arc each frame to show hold progress
+        // (cheap: 28 segments, only while actively holding)
+        placeGhostFill.geometry.dispose();
+        placeGhostFill.geometry = new THREE.RingGeometry(0.001, 0.46, 28, 1, -Math.PI/2, Math.max(0.001, progress * Math.PI * 2));
+        placeGhostRing.material.opacity = 0.4 + progress * 0.4;
+        placeGhostGroup.scale.setScalar(1 + progress * 0.12);
+
+        jgGesture.textContent = 'Open palm — placing (' + Math.round(progress * 100) + '%)';
+
+        if (progress >= 1 && !palmPlaced){
+          palmPlaced = true;
+          const gy = stackCountAt(gx, gz);
+          if (gy < 6){ // sane stack cap so it can't run away while held
+            addBlock(currentShape, currentColor, gx, gz);
+          }
+          placeGhostGroup.visible = false;
+          palmHoldActive = false;
+        }
+      }
+    } else {
+      if (palmHoldActive){
+        placeGhostGroup.visible = false;
+        palmHoldActive = false;
+      }
+      palmPlaced = false;
+    }
+
+    // gesture readout
+    if (palmHoldActive){
+      // already set above with live progress
+    } else if (ptr.fist) jgGesture.textContent = 'Fist (hold to delete)';
+    else if (ptr.pinch) jgGesture.textContent = 'Pinch (' + currentMode + ')';
+    else if (ptr.palmOpen) jgGesture.textContent = 'Open palm';
+    else jgGesture.textContent = 'Open — pointing';
+  }
+
+  function feedPointer(ndcX, ndcY, pinch, fist, palmOpen, palmNdcX, palmNdcY){
+    ptr.ndcX = ndcX; ptr.ndcY = ndcY; ptr.pinch = pinch; ptr.fist = fist;
+    ptr.palmOpen = !!palmOpen;
+    ptr.palmNdcX = palmNdcX === undefined ? ndcX : palmNdcX;
+    ptr.palmNdcY = palmNdcY === undefined ? ndcY : palmNdcY;
+  }
+
+
+  // ---------- mouse fallback + camera orbit ----------
+  sceneCanvas.addEventListener('pointerdown', (e) => {
+    if (e.button === 2) { orbiting = true; lastOrbitX = e.clientX; lastOrbitY = e.clientY; return; }
+    mouseDown = true;
+    const n = ndcFromEvent(e);
+    feedPointer(n.x, n.y, true, false);
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!jarvisActive) return;
+    if (orbiting){
+      camTheta -= (e.clientX - lastOrbitX) * 0.008;
+      camPhi = Math.max(0.35, Math.min(1.5, camPhi - (e.clientY - lastOrbitY) * 0.008));
+      lastOrbitX = e.clientX; lastOrbitY = e.clientY;
+      updateCameraPosition();
+      return;
+    }
+    const n = ndcFromEvent(e);
+    feedPointer(n.x, n.y, mouseDown, false);
+  });
+  window.addEventListener('pointerup', () => { mouseDown = false; orbiting = false; feedPointer(ptr.ndcX, ptr.ndcY, false, false); });
+  sceneCanvas.addEventListener('contextmenu', (e) => e.preventDefault());
+  sceneCanvas.addEventListener('wheel', (e) => {
+    if (!jarvisActive) return;
+    camRadius = Math.max(5, Math.min(20, camRadius + e.deltaY * 0.01));
+    updateCameraPosition();
+  }, { passive:true });
+
+  window.addEventListener('resize', () => { if (jarvisActive) sizeRenderer(); });
+
+  // ---------- toolbar + in-scene gesture picker (share the same state) ----------
+  function setColor(hex){
+    currentColor = hex;
+    document.querySelectorAll('.jt-color').forEach(el => el.classList.toggle('active', el.dataset.hex === hex));
+    document.querySelectorAll('.jg-pick-color-item').forEach(el => el.classList.toggle('active', el.dataset.hex === hex));
+  }
+  function setShape(id){
+    currentShape = id;
+    document.querySelectorAll('.jt-shape').forEach(el => el.classList.toggle('active', el.dataset.shape === id));
+    document.querySelectorAll('.jg-pick-shape-item').forEach(el => el.classList.toggle('active', el.dataset.shape === id));
+  }
+
+  PALETTE.forEach((hex, i) => {
+    const sw = document.createElement('div');
+    sw.className = 'jt-color' + (i === 0 ? ' active' : '');
+    sw.style.background = hex;
+    sw.title = hex;
+    sw.dataset.hex = hex;
+    sw.addEventListener('click', () => setColor(hex));
+    colorWrap.appendChild(sw);
+
+    // mirrored swatch in the in-scene gesture picker
+    const gsw = document.createElement('div');
+    gsw.className = 'jg-pick-item jg-pick-color-item' + (i === 0 ? ' active' : '');
+    gsw.style.background = hex;
+    gsw.dataset.hex = hex;
+    gsw.title = hex;
+    jgColorGrid.appendChild(gsw);
+  });
+
+  shapeBtns.forEach(btn => {
+    btn.addEventListener('click', () => setShape(btn.dataset.shape));
+  });
+
+  SHAPE_DEFS.forEach((def, i) => {
+    const item = document.createElement('div');
+    item.className = 'jg-pick-item jg-pick-shape-item' + (def.id === currentShape ? ' active' : '');
+    item.dataset.shape = def.id;
+    item.title = def.id;
+    item.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + def.svg + '</svg>';
+    jgShapeGrid.appendChild(item);
+  });
+
+  modeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentMode = btn.dataset.mode;
+      modeBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const hints = {
+        move: 'Pinch an existing block to drag it. Open palm & hold 2s on the grid to place a new one.',
+        rotate: 'Pinch a block, then move your hand sideways to spin it.',
+        scale: 'Pinch a block, then move your hand up or down to resize it.'
+      };
+      sceneHint.textContent = hints[currentMode];
+    });
+  });
+
+  addBtn.addEventListener('click', () => {
+    initSceneOnce();
+    let gx = 0, gz = 0;
+    if (selectedBlock){ gx = clampGrid(selectedBlock.gx + 1); gz = selectedBlock.gz; }
+    addBlock(currentShape, currentColor, gx, gz);
+  });
+
+  // ----- gesture-only pointing: hover-and-hold to select shape/colour -----
+  // Reuses the same index-finger cursor (ptr.ndcX/ndcY) that drives the 3D
+  // scene, projected onto screen space to test against these HTML panels.
+  // Held with an open hand (not pinching/fist, so it doesn't fight with
+  // block dragging) for a short dwell time, with a visible radial fill
+  // via the --hold CSS variable.
+  const GESTURE_PICK_MS = 700;
+  const GESTURE_PICK_COOLDOWN_MS = 500;
+  let pickHoverEl = null, pickHoverStart = 0, pickCooldownUntil = 0;
+
+  function processGesturePicking(){
+    // Only index-finger pointing (not pinch, not fist, not palm-hold-in-
+    // progress) drives picking, so it never conflicts with block actions.
+    const eligible = jarvisActive && !ptr.pinch && !ptr.fist && !palmHoldActive;
+    if (!eligible){
+      if (pickHoverEl){ pickHoverEl.style.setProperty('--hold', '0'); pickHoverEl = null; }
+      return;
+    }
+
+    const sp = screenPointFromNdc(ptr.ndcX, ptr.ndcY);
+    const el = document.elementFromPoint(sp.x, sp.y);
+    const pickItem = el && el.closest ? el.closest('.jg-pick-item') : null;
+
+    if (pickItem !== pickHoverEl){
+      if (pickHoverEl) pickHoverEl.style.setProperty('--hold', '0');
+      pickHoverEl = pickItem;
+      pickHoverStart = performance.now();
+    }
+
+    if (pickHoverEl){
+      if (performance.now() < pickCooldownUntil){
+        pickHoverEl.style.setProperty('--hold', '0');
+        return;
+      }
+      const progress = Math.min(1, (performance.now() - pickHoverStart) / GESTURE_PICK_MS);
+      pickHoverEl.style.setProperty('--hold', String(progress));
+      if (progress >= 1){
+        if (pickHoverEl.dataset.shape) setShape(pickHoverEl.dataset.shape);
+        else if (pickHoverEl.dataset.hex) setColor(pickHoverEl.dataset.hex);
+        pickHoverEl.style.setProperty('--hold', '0');
+        pickCooldownUntil = performance.now() + GESTURE_PICK_COOLDOWN_MS;
+        pickHoverStart = performance.now();
+      }
+    }
+  }
+
+  jtRotate.addEventListener('input', () => {
+    if (!selectedBlock) return;
+    selectedBlock.rotY = jtRotate.value * Math.PI / 180;
+    selectedBlock.mesh.rotation.y = selectedBlock.rotY;
+  });
+  jtScale.addEventListener('input', () => {
+    if (!selectedBlock) return;
+    selectedBlock.scaleF = jtScale.value / 100;
+    selectedBlock.mesh.scale.setScalar(selectedBlock.scaleF);
+  });
+  jtDuplicate.addEventListener('click', () => {
+    if (!selectedBlock) return;
+    const gx = clampGrid(selectedBlock.gx + 1);
+    addBlock(selectedBlock.shape, selectedBlock.colorHex, gx, selectedBlock.gz);
+  });
+  jtDelete.addEventListener('click', () => {
+    if (!selectedBlock) return;
+    removeBlock(selectedBlock);
+  });
+  jtReset.addEventListener('click', () => {
+    [...blocks].forEach(b => removeBlock(b));
+  });
+
+  // click-to-select with mouse (tap without drag)
+  let downX = 0, downY = 0;
+  sceneCanvas.addEventListener('pointerdown', (e) => { downX = e.clientX; downY = e.clientY; });
+  sceneCanvas.addEventListener('pointerup', (e) => {
+    if (Math.abs(e.clientX - downX) < 4 && Math.abs(e.clientY - downY) < 4){
+      const n = ndcFromEvent(e);
+      const hit = sceneReady ? raycastBlocks(n.x, n.y) : null;
+      if (hit) selectBlock(hit); else deselectBlock();
+    }
+  });
+
+  // ---------- hand tracking (MediaPipe, lazy-loaded) ----------
+  let handsLoaded = false, handsInstance = null, currentStream = null, handLoopRunning = false;
+  let handCtx = handCanvas.getContext('2d');
+
+  function loadScript(src){
+    return new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = src; s.crossOrigin = 'anonymous';
+      s.onload = resolve; s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+
+  async function loadHandLibs(){
+    if (handsLoaded) return;
+    await loadScript('https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js');
+    await loadScript('https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js');
+    handsLoaded = true;
+  }
+
+  function dist2(a, b){ return Math.hypot(a.x - b.x, a.y - b.y); }
+
+  // ---------- gesture smoothing state ----------
+  // Raw per-frame landmark ratios are noisy (especially on phone cameras,
+  // which have more motion blur and a wider FOV up close), so every signal
+  // is smoothed with an exponential moving average before any threshold is
+  // applied. Pinch/fist use hysteresis (a looser "release" threshold than
+  // "trigger" threshold) so a hand held right at the boundary doesn't flicker.
+  const smooth = { pinch: null, spread: null, cx: null, cy: null };
+  const SMOOTH_POS = 0.45;   // cursor position: responsive but not jittery
+  const SMOOTH_SHAPE = 0.35; // pinch/spread ratios: a bit steadier than position
+
+  function ema(prev, next, a){ return prev === null ? next : prev + a * (next - prev); }
+
+  let pinchActive = false;
+  let fistActive = false;
+
+  function onHandResults(results){
+    handCanvas.width = handCanvas.clientWidth;
+    handCanvas.height = handCanvas.clientHeight;
+    handCtx.clearRect(0, 0, handCanvas.width, handCanvas.height);
+
+    const lm = results.multiHandLandmarks && results.multiHandLandmarks[0];
+    if (!lm){
+      jgHand.textContent = 'Not detected';
+      // decay smoothing so a brief detection drop doesn't leave a stale
+      // pinch/fist state stuck "on"
+      smooth.pinch = null; smooth.spread = null;
+      pinchActive = false; fistActive = false;
+      feedPointer(ptr.ndcX, ptr.ndcY, false, false, 0);
+      return;
+    }
+
+    jgHand.textContent = 'Detected';
+
+    if (window.drawConnectors && window.HAND_CONNECTIONS){
+      window.drawConnectors(handCtx, lm, window.HAND_CONNECTIONS, { color:'#9E7D4E', lineWidth:2 });
+      window.drawLandmarks(handCtx, lm, { color:'#E8D9C0', lineWidth:1, radius:2.5 });
+    }
+
+    // Hand size reference: wrist(0) to middle-knuckle(9). This scales every
+    // other measurement so the same gesture reads the same whether the hand
+    // fills the frame (phone held close) or is smaller (further away).
+    const handSize = dist2(lm[0], lm[9]) || 0.001;
+
+    const rawPinch = dist2(lm[4], lm[8]) / handSize;
+    const fingertips = [8,12,16,20];
+    const rawSpread = fingertips.reduce((s,i) => s + dist2(lm[i], lm[0]), 0) / fingertips.length / handSize;
+
+    smooth.pinch = ema(smooth.pinch, rawPinch, SMOOTH_SHAPE);
+    smooth.spread = ema(smooth.spread, rawSpread, SMOOTH_SHAPE);
+
+    // Hysteresis: different thresholds to enter vs exit each state. Wider
+    // "on" band (0.50 enter / 0.62 exit) than the old fixed 0.42 — phone
+    // cameras tend to read fingertip distance a bit larger up close, so a
+    // tighter trigger was likely missing real pinches.
+    if (!pinchActive && smooth.pinch < 0.50) pinchActive = true;
+    else if (pinchActive && smooth.pinch > 0.62) pinchActive = false;
+
+    if (!fistActive && smooth.spread < 0.58) fistActive = true;
+    else if (fistActive && smooth.spread > 0.70) fistActive = false;
+
+    // Open-palm signal for placement: fingers clearly spread AND not
+    // pinching. This is the inverse end of the same spread measurement
+    // fist uses, so it stays consistent with the same calibration.
+    const palmOpen = !pinchActive && !fistActive && smooth.spread > 0.85;
+
+    const cxNorm = 1 - lm[8].x; // mirror to match displayed (mirrored) video
+    const cyNorm = lm[8].y;
+    smooth.cx = ema(smooth.cx, cxNorm, SMOOTH_POS);
+    smooth.cy = ema(smooth.cy, cyNorm, SMOOTH_POS);
+    const ndcX = smooth.cx * 2 - 1;
+    const ndcY = -(smooth.cy * 2 - 1);
+
+    // palm center for placement targeting (average of wrist + all knuckles)
+    // rather than the fingertip, since an open palm's "center" is a steadier
+    // point to aim with than any single finger.
+    const palmCx = 1 - (lm[0].x + lm[5].x + lm[9].x + lm[13].x + lm[17].x) / 5;
+    const palmCy = (lm[0].y + lm[5].y + lm[9].y + lm[13].y + lm[17].y) / 5;
+    const palmNdcX = palmCx * 2 - 1;
+    const palmNdcY = -(palmCy * 2 - 1);
+
+    feedPointer(ndcX, ndcY, pinchActive, fistActive, palmOpen ? 1 : 0, palmNdcX, palmNdcY);
+  }
+
+  async function handLoop(){
+    if (!handLoopRunning) return;
+    if (video.readyState >= 2 && handsInstance){
+      try{ await handsInstance.send({ image: video }); }
+      catch(e){ /* ignore transient frame errors */ }
+    }
+    requestAnimationFrame(handLoop);
+  }
+
+  async function startHandTracking(){
+    // 1) Basic environment checks first, so we can give a precise reason
+    // instead of a generic failure.
+    if (!window.isSecureContext){
+      camStatus.textContent = 'Camera needs HTTPS — open this page via https:// (or localhost). Using mouse instead.';
+      return;
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      camStatus.textContent = 'Camera isn\'t supported in this browser — using mouse instead.';
+      return;
+    }
+
+    camStatus.textContent = 'Loading hand tracking…';
+    try{
+      await loadHandLibs();
+    } catch(err){
+      camStatus.textContent = 'Hand tracking library failed to load — using mouse instead.';
+      return;
+    }
+
+    // 2) Ask for the camera stream ourselves so we get a specific, catchable error.
+    camStatus.textContent = 'Requesting camera permission…';
+    let stream;
+    try{
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: { width:{ ideal:480 }, height:{ ideal:360 }, facingMode:'user' },
+        audio:false
+      });
+    } catch(err){
+      let msg = 'Failed to acquire camera feed — using mouse instead.';
+      const name = err && err.name;
+      if (name === 'NotAllowedError' || name === 'SecurityError') msg = 'Camera permission denied — allow camera access in your browser, then reopen Jarvis. Using mouse instead.';
+      else if (name === 'NotFoundError' || name === 'DevicesNotFoundError') msg = 'No camera found on this device — using mouse instead.';
+      else if (name === 'NotReadableError' || name === 'TrackStartError') msg = 'Camera is already in use by another app — close it and reopen Jarvis. Using mouse instead.';
+      else if (name === 'OverconstrainedError') msg = 'Camera doesn\'t support the requested settings — using mouse instead.';
+      camStatus.textContent = msg;
+      return;
+    }
+
+    currentStream = stream;
+    video.srcObject = stream;
+    try{ await video.play(); }catch(e){}
+
+    // 3) Wait for the video to actually have a frame ready before we start sending it.
+    if (video.readyState < 2){
+      await new Promise(resolve => {
+        const onReady = () => { video.removeEventListener('loadeddata', onReady); resolve(); };
+        video.addEventListener('loadeddata', onReady);
+        setTimeout(resolve, 2500); // safety timeout
+      });
+    }
+
+    camStatus.textContent = 'Starting hand tracking…';
+    try{
+      handsInstance = new window.Hands({
+        locateFile: (file) => 'https://cdn.jsdelivr.net/npm/@mediapipe/hands/' + file
+      });
+      handsInstance.setOptions({
+        maxNumHands: 1,
+        modelComplexity: 1,
+        minDetectionConfidence: 0.6,
+        minTrackingConfidence: 0.6
+      });
+      handsInstance.onResults(onHandResults);
+    } catch(err){
+      camStatus.textContent = 'Hand tracking model failed to start — using mouse instead.';
+      return;
+    }
+
+    camStatus.textContent = 'Camera live';
+    setTimeout(() => { if (camStatus.textContent === 'Camera live') camStatus.style.opacity = '0.55'; }, 2000);
+
+    handLoopRunning = true;
+    handLoop();
+  }
+
+  function stopHandTracking(){
+    handLoopRunning = false;
+    handsInstance = null;
+    if (currentStream){
+      try{ currentStream.getTracks().forEach(t => t.stop()); }catch(e){}
+      currentStream = null;
+    }
+    video.srcObject = null;
+    jgHand.textContent = 'Not detected';
+    jgGesture.textContent = '—';
+    camStatus.style.opacity = '1';
+  }
+
+  // ---------- open / close / guide ----------
+  let firstOpen = true;
+
+  // Lightweight read-only debug hook + a way to feed simulated MediaPipe
+  // landmark data through the exact same onHandResults() path a real
+  // camera would use. Useful for automated testing without a webcam, and
+  // harmless to leave in for anyone inspecting state from devtools.
+  window.__jarvisDebug = function(){
+    return {
+      blockCount: blocks.length,
+      currentShape, currentColor, currentMode,
+      selected: selectedBlock ? { gx:selectedBlock.gx, gy:selectedBlock.gy, gz:selectedBlock.gz, shape:selectedBlock.shape } : null,
+      ptr: { ...ptr },
+      palmHoldActive, sceneReady, jarvisActive,
+      pickHoverElTag: pickHoverEl ? (pickHoverEl.dataset.shape || pickHoverEl.dataset.hex) : null,
+      pickHoverStart, pickCooldownUntil,
+      nowMs: performance.now(),
+      isOverPickerNow: isOverPickerPanel(ptr.ndcX, ptr.ndcY)
+    };
+  };
+  window.__jarvisSimulateHand = function(landmarks){
+    onHandResults({ multiHandLandmarks: landmarks ? [landmarks] : null });
+  };
+  window.__jarvisRaycastCheck = function(){
+    const hit = raycastBlocks(ptr.ndcX, ptr.ndcY);
+    return hit ? { gx:hit.gx, gy:hit.gy, gz:hit.gz } : null;
+  };
+
+  window.openJarvis = function(){
+    overlay.classList.add('show');
+    requestAnimationFrame(() => overlay.classList.add('in'));
+    jarvisActive = true;
+    initSceneOnce();
+    requestAnimationFrame(sizeRenderer);
+    startHandTracking();
+    if (firstOpen){
+      firstOpen = false;
+      let seen = false;
+      try{ seen = localStorage.getItem('jarvisGuideSeen') === '1'; }catch(e){}
+      if (!seen) openGuide();
+    }
+  };
+
+  function closeJarvis(){
+    overlay.classList.remove('in');
+    jarvisActive = false;
+    stopHandTracking();
+    setTimeout(() => overlay.classList.remove('show'), 350);
+  }
+
+  function openGuide(){
+    guide.classList.add('show');
+    try{ localStorage.setItem('jarvisGuideSeen', '1'); }catch(e){}
+  }
+  function closeGuide(){ guide.classList.remove('show'); }
+
+  closeBtn.addEventListener('click', closeJarvis);
+  guideBtn.addEventListener('click', openGuide);
+  guideClose.addEventListener('click', closeGuide);
+  guideStart.addEventListener('click', closeGuide);
+  guide.addEventListener('click', (e) => { if (e.target === guide) closeGuide(); });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && overlay.classList.contains('show')){
+      if (guide.classList.contains('show')) closeGuide();
+      else closeJarvis();
+    }
+  });
+})();
+</script>
+</body>
+</html>
