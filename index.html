@@ -1713,6 +1713,14 @@ window.addEventListener('scroll', () => {
   let prevPinch = false;
   let mouseDown = false;
 
+  // pinch-to-grab tracking: real camera input rarely has the fingertip
+  // raycasting exactly onto a block on the single frame a pinch begins
+  // (position is still EMA-smoothing in, and the hand shape itself shifts
+  // as thumb and index finger close together). Give grabbing a short grace
+  // window after pinch-down instead of requiring one exact frame.
+  let pinchStartTime = 0;
+  const PINCH_GRAB_GRACE_MS = 250;
+
   // fist-hold-to-delete tracking
   let fistTargetBlock = null, fistHoldStart = 0;
   const FIST_DELETE_MS = 850;
@@ -1935,7 +1943,11 @@ window.addEventListener('scroll', () => {
     const pinchStart = ptr.pinch && !prevPinch;
     const pinchEnd = !ptr.pinch && prevPinch;
 
-    if (pinchStart && !ptr.fist){
+    if (pinchStart) pinchStartTime = performance.now();
+
+    // Keep trying to grab for a short window after pinch-down, not just on
+    // the exact starting frame — see PINCH_GRAB_GRACE_MS comment above.
+    if (ptr.pinch && !ptr.fist && !draggingBlock && (performance.now() - pinchStartTime) < PINCH_GRAB_GRACE_MS){
       if (hoveredBlock){
         draggingBlock = hoveredBlock;
         selectBlock(hoveredBlock);
