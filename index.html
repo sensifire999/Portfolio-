@@ -899,7 +899,7 @@
         <div class="jg-row"><span class="jg-k">Hand</span><span class="jg-v" id="jgHand">Not detected</span></div>
         <div class="jg-row"><span class="jg-k">Gesture</span><span class="jg-v" id="jgGesture">—</span></div>
       </div>
-      <div class="jarvis-scene-hint" id="jarvisSceneHint">Point to move the cursor. Open palm &amp; hold 2s over the grid to place a block.</div>
+      <div class="jarvis-scene-hint" id="jarvisSceneHint">Point to move the cursor. Open palm &amp; hold 2s over the grid to place a pixel.</div>
 
       <div class="jg-picker jg-picker-shape" id="jgShapePicker">
         <div class="jg-picker-label">Shape <span class="jg-picker-sub">point &amp; hold</span></div>
@@ -916,10 +916,10 @@
       <div class="jt-group">
         <div class="jt-label">Add Block</div>
         <div class="jt-shapes">
-          <button class="jt-shape active" data-shape="cube" title="Cube"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="M3 7l9 5 9-5"/><path d="M12 12v10"/></svg></button>
-          <button class="jt-shape" data-shape="sphere" title="Sphere"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12c3-3 15-3 18 0"/><path d="M12 3c-3 3-3 15 0 18"/></svg></button>
-          <button class="jt-shape" data-shape="cylinder" title="Cylinder"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v14a7 3 0 0 0 14 0V5"/></svg></button>
-          <button class="jt-shape" data-shape="cone" title="Cone"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 20 20H4L12 2Z"/><ellipse cx="12" cy="20" rx="8" ry="2"/></svg></button>
+          <button class="jt-shape active" data-shape="square" title="Square"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16"/></svg></button>
+          <button class="jt-shape" data-shape="triangle" title="Triangle"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 21 20H3Z"/></svg></button>
+          <button class="jt-shape" data-shape="diamond" title="Diamond"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 22 12 12 22 2 12Z"/></svg></button>
+          <button class="jt-shape" data-shape="circle" title="Circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/></svg></button>
         </div>
         <button class="jt-btn" id="jtAddBlock" style="width:100%; margin-top:10px;">Add Block</button>
       </div>
@@ -935,6 +935,7 @@
           <button class="jt-mode active" data-mode="move">Move</button>
           <button class="jt-mode" data-mode="rotate">Rotate</button>
           <button class="jt-mode" data-mode="scale">Scale</button>
+          <button class="jt-mode" data-mode="select">Multi-Select</button>
         </div>
       </div>
 
@@ -974,28 +975,35 @@
         <div class="jg-step-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12V5a2 2 0 1 1 4 0v6"/><path d="M13 11V4a2 2 0 1 1 4 0v7"/><path d="M17 11.5V7a2 2 0 1 1 4 0v7c0 4-2 8-7 8h-1c-4 0-6-2-7.5-4.5L3 14a1.8 1.8 0 0 1 3-2l2 2"/></svg></div>
         <div>
           <h4>Point</h4>
-          <p>Hold your hand up so the camera can see it. Move your index finger — it drives the cursor inside the 3D scene.</p>
+          <p>Hold your hand up so the camera can see it. Move your index finger — it drives the cursor across the flat pixel grid.</p>
         </div>
       </div>
       <div class="jg-step">
         <div class="jg-step-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3"/><path d="M12 12 20 20"/><path d="M9 3v3"/></svg></div>
         <div>
           <h4>Pinch to Grab</h4>
-          <p>Touch your thumb and index finger together over a block to grab it. Move your hand to drag it across the grid, then release the pinch to drop it. Blocks snap to the grid and stack on top of each other automatically, so you can fit them together.</p>
+          <p>Touch your thumb and index finger together over a pixel to grab it. Move your hand to drag it across the grid, then release the pinch to drop it. Pixels snap to the grid cell under your fingertip.</p>
         </div>
       </div>
       <div class="jg-step">
         <div class="jg-step-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9 9l6 6M15 9l-6 6"/></svg></div>
         <div>
           <h4>Fist to Delete</h4>
-          <p>Curl all your fingers into a fist and hold it over a block for a moment to remove it from the scene.</p>
+          <p>Curl all your fingers into a fist and hold it over a pixel for a moment to remove it from the grid.</p>
+        </div>
+      </div>
+      <div class="jg-step">
+        <div class="jg-step-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12V5a2 2 0 1 1 4 0v6c0 .5.2 1 .6 1.4"/><circle cx="6" cy="15" r="2.2"/><circle cx="12" cy="16" r="2.2"/><circle cx="18" cy="15" r="2.2"/></svg></div>
+        <div>
+          <h4>Point to Multi-Select</h4>
+          <p>Switch Gesture Mode to Multi-Select. Point with just your index finger (keep the other three curled in) and hold over pixels one at a time to add them to a group — then switch to Move to drag the whole group together, like a hologram interface.</p>
         </div>
       </div>
       <div class="jg-step">
         <div class="jg-step-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4z"/><path d="M14 4h6v6h-6z"/><path d="M4 14h6v6H4z"/><path d="M14 14h6v6h-6z"/></svg></div>
         <div>
           <h4>Edit Everything</h4>
-          <p>Switch Gesture Mode to Rotate or Scale, then pinch-drag a block to spin or resize it. Or select a block and use the sliders, colour palette, duplicate and delete buttons on the right for precise control.</p>
+          <p>Switch Gesture Mode to Rotate or Scale, then pinch-drag a pixel to spin or resize it. Or select one and use the sliders, colour palette, duplicate and delete buttons on the right for precise control.</p>
         </div>
       </div>
       <div class="jg-note">No camera, or don't want to use one? Click and drag with your mouse instead — it works exactly the same way.</div>
@@ -1015,7 +1023,7 @@
       <a href="#contact" class="btn btn-outline">Get In Touch</a>
     </div>
     <div class="hero-stats">
-      <div><div class="stat-num">3+</div><div class="stat-label">Shipped Projects</div></div>
+      <div><div class="stat-num">4+</div><div class="stat-label">Shipped Projects</div></div>
       <div><div class="stat-num">3</div><div class="stat-label">Deploy Platforms</div></div>
       <div><div class="stat-num">100%</div><div class="stat-label">Full Stack</div></div>
     </div>
@@ -1114,6 +1122,15 @@
       </div>
       <div class="project-arrow">→</div>
     </div>
+    <div class="project-card">
+      <div class="project-num">04</div>
+      <div class="project-info">
+        <h3>Sentinel Bazaar</h3>
+        <p>Full e-commerce platform with product catalog, cart and checkout, Razorpay payment integration, and a dedicated admin panel for managing orders, products, and inventory.</p>
+        <div class="project-stack"><span>Node.js</span><span>Razorpay</span><span>Admin Panel</span></div>
+      </div>
+      <div class="project-arrow">→</div>
+    </div>
   </div>
 </section>
 
@@ -1125,7 +1142,7 @@
     <div class="contact-links">
       <a href="mailto:contact@anandapi.in" class="btn btn-fill">Send an Email</a>
       <a href="https://www.instagram.com/desi_anand_yt/" class="btn btn-outline">Instaram</a>
-      <a href="#" class="btn btn-outline">LinkedIn</a>
+      <a href="https://t.me/desi_anand_yt" class="btn btn-outline" target="_blank" rel="noopener">Telegram</a>
     </div>
   </div>
 </section>
@@ -1622,7 +1639,7 @@ window.addEventListener('scroll', () => {
     { keys:['stack','tech','technology','use kya','kya use'],
       a:"Anand mainly works with Node.js and Express on the backend, Supabase (PostgreSQL + Auth) for data, and clean HTML/JS/Tailwind frontends. He deploys on Render, Vercel, and Hugging Face Spaces depending on the project." },
     { keys:['project','projects','work','portfolio','built','banaya'],
-      a:"Yes He Always Available For You,His main shipped projects: UMS Laxman Nagar (a college management system with role-based portals), SENTINEL iNOTES (a study notes platform with a Telegram bot), and an Instagram automation bot. You can see the live ones in the Projects section above." },
+      a:"Yes He Always Available For You,His main shipped projects: UMS Laxman Nagar (a college management system with role-based portals), SENTINEL iNOTES (a study notes platform with a Telegram bot), an Instagram automation bot, and Sentinel Bazaar (an e-commerce platform with Razorpay payments and an admin panel). You can see the live ones in the Projects section above." },
     { keys:['hire','available','work karega','job','freelance','open to'],
       a:"Yes, he's currently open to work! Best way to reach out is through the contact section below, or drop an email directly." },
     { keys:['contact','email','reach','message','baat'],
@@ -1721,47 +1738,54 @@ window.addEventListener('scroll', () => {
 
   // Shared shape definitions (icon markup mirrors the .jt-shape buttons)
   // so the mouse toolbar and the in-scene gesture picker always agree.
+  // All four are flat 2D shapes now — no round 3D solids (sphere/cylinder/
+  // cone) — drawn directly onto the 2D canvas in drawPixel() below.
   const SHAPE_DEFS = [
-    { id:'cube', svg:'<path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="M3 7l9 5 9-5"/><path d="M12 12v10"/>' },
-    { id:'sphere', svg:'<circle cx="12" cy="12" r="9"/><path d="M3 12c3-3 15-3 18 0"/><path d="M12 3c-3 3-3 15 0 18"/>' },
-    { id:'cylinder', svg:'<ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v14a7 3 0 0 0 14 0V5"/>' },
-    { id:'cone', svg:'<path d="M12 2 20 20H4L12 2Z"/><ellipse cx="12" cy="20" rx="8" ry="2"/>' }
+    { id:'square', svg:'<rect x="4" y="4" width="16" height="16"/>' },
+    { id:'triangle', svg:'<path d="M12 3 21 20H3Z"/>' },
+    { id:'diamond', svg:'<path d="M12 2 22 12 12 22 2 12Z"/>' },
+    { id:'circle', svg:'<circle cx="12" cy="12" r="9"/>' }
   ];
 
   const PALETTE = ['#9E7D4E','#C0A070','#E8D9C0','#7A9E8E','#5E85A8','#B8677A','#D9A441','#6C6F93','#8F5E4E','#4E6B5E','#C9C1B2','#F4EFE6'];
   let currentColor = PALETTE[0];
-  let currentShape = 'cube';
+  let currentShape = 'square';
   let currentMode = 'move';
 
   // ----- state -----
-  const BLOCK_H = 0.9;
-  const GRID_MIN = -5, GRID_MAX = 5;
+  // Two-axis pixel grid: col = left/right, row = up/down. No third axis and
+  // no stacking — this is a flat canvas, one pixel per cell, not a 3D space.
+  const GRID_MIN = -8, GRID_MAX = 8;
   let jarvisActive = false;
   let sceneReady = false;
-  let scene, camera, renderer, raycaster, groundPlane;
-  let placeGhostGroup, placeGhostRing, placeGhostFill;
-  const blocks = []; // { mesh, shape, gx, gy, gz, colorHex, rotY, scaleF }
+  let ctx2d = null; // 2D canvas context (replaces the old THREE.WebGLRenderer)
+  let cellSize = 40; // recalculated on resize to fit the grid to the pane
+  const pixels = []; // { shape, col, row, colorHex, rotDeg, scaleF }
   let selectedBlock = null;
   let draggingBlock = null;
   let dragStartNdc = null;
-  let dragStartRotY = 0;
+  let dragStartRotDeg = 0;
   let dragStartScale = 1;
 
-  // camera orbit
-  let camRadius = 11, camTheta = 0.78, camPhi = 1.0;
-  const camTarget = new (window.THREE ? THREE.Vector3 : Object)(0, 1.4, 0);
-  let orbiting = false, lastOrbitX = 0, lastOrbitY = 0;
+  // Multi-select group (Iron-Man-style: point at several pixels one at a
+  // time to add them to a group, then Move drags the whole group as one).
+  // Kept separate from selectedBlock (the single-item editor selection) —
+  // a group can exist while nothing is "selected" for the slider editor.
+  const selectedGroup = [];
+  let groupDragAnchor = null; // { col, row } of the pixel under the cursor when the group-drag started
+  let groupDragStartPositions = null; // Map from pixel -> its {col,row} at drag start
 
-  // pointer (unified mouse + hand)
-  let ptr = { ndcX:0, ndcY:0, pinch:false, fist:false, palmOpen:false, palmNdcX:0, palmNdcY:0 };
+  // pointer (unified mouse + hand). x/y are now plain 0..1 fractions of the
+  // scene-pane size (no NDC/camera projection needed for a flat 2D canvas).
+  let ptr = { x:0.5, y:0.5, pinch:false, fist:false, palmOpen:false, pointOnly:false, palmX:0.5, palmY:0.5 };
   let prevPinch = false;
   let mouseDown = false;
 
   // pinch-to-grab tracking: real camera input rarely has the fingertip
-  // raycasting exactly onto a block on the single frame a pinch begins
-  // (position is still EMA-smoothing in, and the hand shape itself shifts
-  // as thumb and index finger close together). Give grabbing a short grace
-  // window after pinch-down instead of requiring one exact frame.
+  // landing exactly on a pixel on the single frame a pinch begins (position
+  // is still EMA-smoothing in, and the hand shape itself shifts as thumb
+  // and index finger close together). Give grabbing a short grace window
+  // after pinch-down instead of requiring one exact frame.
   let pinchStartTime = 0;
   const PINCH_GRAB_GRACE_MS = 250;
 
@@ -1773,71 +1797,48 @@ window.addEventListener('scroll', () => {
   let palmHoldStart = 0, palmHoldActive = false, palmPlaced = false;
   const PALM_PLACE_MS = 2000;
 
+  // Placement-ghost drawing state (plain values, not a 3D mesh group —
+  // drawScene() reads these each frame to draw the hold-progress ring).
+  let placeGhostVisible = false, placeGhostCol = 0, placeGhostRow = 0, placeGhostProgress = 0;
+
+  // Which pixel the cursor is currently over, for the hover highlight in
+  // drawScene(). Recomputed once per frame in processPointer().
+  let hoveredForDraw = null;
+
+  // point-hold-to-multi-select tracking (index finger only, Multi-Select mode)
+  let pointTargetCell = null, pointHoldStart = 0;
+  const POINT_SELECT_MS = 500;
+
   // ---------- helpers ----------
-  function gridToWorld(gx, gy, gz){
-    return new THREE.Vector3(gx, gy*BLOCK_H + BLOCK_H/2, gz);
-  }
   function clampGrid(v){ return Math.max(GRID_MIN, Math.min(GRID_MAX, v)); }
-  function stackCountAt(gx, gz, exclude){
-    let c = 0;
-    blocks.forEach(b => { if (b !== exclude && b.gx === gx && b.gz === gz) c++; });
-    return c;
+  function pixelAt(col, row, exclude){
+    return pixels.find(p => p !== exclude && p.col === col && p.row === row) || null;
   }
 
-  // Low-segment, flat-shaded geometry — every shape reads as chunky, faceted
-  // "pixel blocks" (Minecraft-style) rather than smooth glossy primitives.
-  // Segment counts are kept just high enough to still read as their shape
-  // (e.g. an octagonal cylinder, an 8-sided cone) but low enough that each
-  // face is a distinct visible facet.
-  function makeGeometry(shape){
-    if (shape === 'sphere') return new THREE.IcosahedronGeometry(0.56, 0); // 20 flat faces — obviously faceted, not round
-    if (shape === 'cylinder') return new THREE.CylinderGeometry(0.48, 0.48, 0.85, 8, 1);
-    if (shape === 'cone') return new THREE.ConeGeometry(0.55, 0.9, 6, 1);
-    return new THREE.BoxGeometry(0.86, 0.86, 0.86);
-  }
-
-  function addBlock(shape, colorHex, gx, gz){
-    const gy = stackCountAt(gx, gz);
-    const geo = makeGeometry(shape);
-    geo.computeVertexNormals(); // per-face (not per-vertex) normals -> hard flat facets, no smoothing
-    // MeshLambertMaterial + flatShading: matte, evenly-lit flat colour per
-    // face — no specular gloss/roughness, so blocks read as solid flat
-    // "pixels" of colour instead of shaded 3D primitives.
-    const mat = new THREE.MeshLambertMaterial({ color:new THREE.Color(colorHex), flatShading:true });
-    const mesh = new THREE.Mesh(geo, mat);
-    mesh.castShadow = false;
-    const pos = gridToWorld(gx, gy, gz);
-    mesh.position.copy(pos);
-    scene.add(mesh);
-
-    // Thin dark edge outline on every block — the classic voxel/pixel-art
-    // "block" look comes as much from the outline as the flat fill.
-    const edges = new THREE.EdgesGeometry(geo, 20);
-    const outline = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color:0x2a2620, transparent:true, opacity:0.55 }));
-    mesh.add(outline);
-
-    const data = { mesh, shape, gx, gy, gz, colorHex, rotY:0, scaleF:1 };
-    mesh.userData.blockData = data;
-    blocks.push(data);
+  // Pixels are plain data — no mesh/geometry objects. Shape is drawn fresh
+  // every frame straight onto the 2D canvas (see drawPixelShape() near the
+  // render loop below), so "creating" a pixel just means adding a record.
+  function addPixel(shape, colorHex, col, row){
+    if (pixelAt(col, row)) return null; // one flat pixel per cell — no stacking on a 2D grid
+    const data = { shape, col, row, colorHex, rotDeg:0, scaleF:1 };
+    pixels.push(data);
     selectBlock(data);
     return data;
   }
 
   function removeBlock(data){
-    scene.remove(data.mesh);
-    data.mesh.geometry.dispose();
-    data.mesh.material.dispose();
-    const i = blocks.indexOf(data);
-    if (i > -1) blocks.splice(i, 1);
+    const i = pixels.indexOf(data);
+    if (i > -1) pixels.splice(i, 1);
     if (selectedBlock === data) deselectBlock();
     if (draggingBlock === data) draggingBlock = null;
+    removeFromGroup(data);
   }
 
   function selectBlock(data){
     selectedBlock = data;
     jtEmptyMsg.style.display = 'none';
     jtEditor.style.display = 'flex';
-    jtRotate.value = Math.round((data.rotY * 180 / Math.PI) % 360);
+    jtRotate.value = Math.round(((data.rotDeg % 360) + 360) % 360);
     jtScale.value = Math.round(data.scaleF * 100);
   }
   function deselectBlock(){
@@ -1846,80 +1847,69 @@ window.addEventListener('scroll', () => {
     jtEditor.style.display = 'none';
   }
 
-  // ---------- three.js scene ----------
+  // ---------- multi-select group (Iron-Man-style point-to-add) ----------
+  function addToGroup(data){
+    if (!selectedGroup.includes(data)) selectedGroup.push(data);
+  }
+  function removeFromGroup(data){
+    const i = selectedGroup.indexOf(data);
+    if (i > -1) selectedGroup.splice(i, 1);
+  }
+  function clearGroup(){ selectedGroup.length = 0; }
+
+  // ---------- 2D canvas scene ----------
   function initSceneOnce(){
     if (sceneReady) return;
     sceneReady = true;
-
-    scene = new THREE.Scene();
-    // No opaque background/fog — the scene renders transparently so the
-    // live camera feed shows through behind the blocks (merged AR view).
-
-    camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-
-    renderer = new THREE.WebGLRenderer({ canvas:sceneCanvas, antialias:true, alpha:true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setClearColor(0x000000, 0);
-
-    const ambient = new THREE.AmbientLight(0xffffff, 0.7);
-    scene.add(ambient);
-    const dir = new THREE.DirectionalLight(0xfff3e0, 0.9);
-    dir.position.set(6, 10, 4);
-    scene.add(dir);
-    const gold = new THREE.PointLight(0x9e7d4e, 0.7, 30);
-    gold.position.set(-6, 4, -4);
-    scene.add(gold);
-
-    const grid = new THREE.GridHelper(12, 12, 0x9e7d4e, 0x2a2620);
-    grid.material.opacity = 0.35;
-    grid.material.transparent = true;
-    scene.add(grid);
-
-    // Placement ghost marker: a flat ring on the ground showing where a
-    // palm-hold will place a block, plus a radial "fill" disc that grows
-    // as the hold progresses. Created once, hidden by default, then just
-    // repositioned/rescaled every frame — cheap on phone GPUs.
-    placeGhostGroup = new THREE.Group();
-    const ghostRingGeo = new THREE.RingGeometry(0.5, 0.58, 28);
-    const ghostRingMat = new THREE.MeshBasicMaterial({ color:0xE8D9C0, transparent:true, opacity:0.55, side:THREE.DoubleSide });
-    placeGhostRing = new THREE.Mesh(ghostRingGeo, ghostRingMat);
-    placeGhostRing.rotation.x = -Math.PI/2;
-    placeGhostGroup.add(placeGhostRing);
-
-    const ghostFillGeo = new THREE.RingGeometry(0.001, 0.46, 28, 1, 0, 0.001);
-    const ghostFillMat = new THREE.MeshBasicMaterial({ color:0x9e7d4e, transparent:true, opacity:0.75, side:THREE.DoubleSide });
-    placeGhostFill = new THREE.Mesh(ghostFillGeo, ghostFillMat);
-    placeGhostFill.rotation.x = -Math.PI/2;
-    placeGhostFill.position.y = 0.01;
-    placeGhostGroup.add(placeGhostFill);
-
-    placeGhostGroup.visible = false;
-    scene.add(placeGhostGroup);
-
-    raycaster = new THREE.Raycaster();
-    groundPlane = new THREE.Plane(new THREE.Vector3(0,1,0), 0);
-
-    updateCameraPosition();
+    ctx2d = sceneCanvas.getContext('2d');
     sizeRenderer();
     animate();
   }
 
-  function updateCameraPosition(){
-    if (!camera) return;
-    const x = camTarget.x + camRadius * Math.sin(camPhi) * Math.sin(camTheta);
-    const y = camTarget.y + camRadius * Math.cos(camPhi);
-    const z = camTarget.z + camRadius * Math.sin(camPhi) * Math.cos(camTheta);
-    camera.position.set(x, y, z);
-    camera.lookAt(camTarget);
-  }
-
+  // Fits the grid to however much of the pane is available: cellSize is
+  // derived from pane size and grid span so the same GRID_MIN..GRID_MAX
+  // range always fills the visible area, on any screen.
   function sizeRenderer(){
-    if (!renderer || !scenePane) return;
+    if (!scenePane || !sceneCanvas) return;
     const w = scenePane.clientWidth || 800;
     const h = scenePane.clientHeight || 600;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / Math.max(h, 1);
-    camera.updateProjectionMatrix();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    sceneCanvas.width = w * dpr;
+    sceneCanvas.height = h * dpr;
+    sceneCanvas.style.width = w + 'px';
+    sceneCanvas.style.height = h + 'px';
+    if (ctx2d) ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const span = GRID_MAX - GRID_MIN + 1;
+    cellSize = Math.max(18, Math.min(w, h) / span);
+  }
+
+  // col/row -> screen pixel center. Grid is centered in the pane: col 0 and
+  // row 0 sit in the middle, positive col goes right, positive row goes UP
+  // (screen Y is flipped so "row" reads naturally as an up axis, matching
+  // "ek up ek left right" — one up axis, one left-right axis).
+  function cellCenter(col, row){
+    const w = scenePane.clientWidth || 800;
+    const h = scenePane.clientHeight || 600;
+    return {
+      x: w / 2 + col * cellSize,
+      y: h / 2 - row * cellSize
+    };
+  }
+  // Inverse of cellCenter: a screen point -> nearest grid cell.
+  function cellFromScreen(px, py){
+    const w = scenePane.clientWidth || 800;
+    const h = scenePane.clientHeight || 600;
+    return {
+      col: clampGrid(Math.round((px - w / 2) / cellSize)),
+      row: clampGrid(Math.round(-(py - h / 2) / cellSize))
+    };
+  }
+  // Unified pointer (0..1 fraction of pane) -> screen pixel point.
+  function screenFromPtr(fx, fy){
+    const w = scenePane.clientWidth || 800;
+    const h = scenePane.clientHeight || 600;
+    return { x: fx * w, y: fy * h };
   }
 
   function animate(){
@@ -1928,58 +1918,152 @@ window.addEventListener('scroll', () => {
     if (!jarvisActive) return;
     processPointer();
     processGesturePicking();
-    renderer.render(scene, camera);
+    drawScene();
+  }
+
+  function drawScene(){
+    const w = scenePane.clientWidth || 800;
+    const h = scenePane.clientHeight || 600;
+    ctx2d.clearRect(0, 0, w, h); // transparent — the mirrored camera feed shows through from the video element underneath, same merged-AR look as before
+
+    // ----- grid lines -----
+    ctx2d.strokeStyle = 'rgba(158,125,78,0.35)';
+    ctx2d.lineWidth = 1;
+    for (let c = GRID_MIN; c <= GRID_MAX; c++){
+      const p1 = cellCenter(c, GRID_MIN), p2 = cellCenter(c, GRID_MAX);
+      ctx2d.beginPath();
+      ctx2d.moveTo(p1.x, 0); ctx2d.lineTo(p1.x, h);
+      ctx2d.stroke();
+    }
+    for (let r = GRID_MIN; r <= GRID_MAX; r++){
+      const p1 = cellCenter(GRID_MIN, r);
+      ctx2d.beginPath();
+      ctx2d.moveTo(0, p1.y); ctx2d.lineTo(w, p1.y);
+      ctx2d.stroke();
+    }
+
+    // ----- pixels -----
+    pixels.forEach(p => {
+      const c = cellCenter(p.col, p.row);
+      drawPixelShape(ctx2d, p, c.x, c.y, cellSize * 0.86 * p.scaleF, {
+        deleteProgress: (fistTargetBlock === p) ? Math.min(1, (performance.now() - fistHoldStart) / FIST_DELETE_MS) : 0,
+        grouped: selectedGroup.includes(p),
+        selected: selectedBlock === p,
+        hovered: hoveredForDraw === p
+      });
+    });
+
+    // ----- placement ghost (palm-hold-to-place progress) -----
+    if (placeGhostVisible){
+      const c = cellCenter(placeGhostCol, placeGhostRow);
+      const r = cellSize * 0.42;
+      ctx2d.save();
+      ctx2d.strokeStyle = 'rgba(232,217,192,' + (0.4 + placeGhostProgress * 0.4) + ')';
+      ctx2d.lineWidth = 2;
+      ctx2d.beginPath(); ctx2d.arc(c.x, c.y, r, 0, Math.PI * 2); ctx2d.stroke();
+      ctx2d.fillStyle = 'rgba(158,125,78,0.75)';
+      ctx2d.beginPath();
+      ctx2d.moveTo(c.x, c.y);
+      ctx2d.arc(c.x, c.y, r * 0.9, -Math.PI/2, -Math.PI/2 + placeGhostProgress * Math.PI * 2);
+      ctx2d.closePath();
+      ctx2d.fill();
+      ctx2d.restore();
+    }
+  }
+
+  // Draws one flat pixel shape at (x,y) with the given size, in its own
+  // rotated/scaled local space. Every shape is a solid flat fill with a
+  // dark outline — no gradients or 3D shading, this is the flat-pixel look
+  // carried over from before, just genuinely 2D now instead of simulated
+  // on a 3D mesh. `state` carries the visual overlays (delete/group/select/hover).
+  function drawPixelShape(c, p, x, y, size, state){
+    state = state || {};
+    const half = size / 2;
+    c.save();
+    c.translate(x, y);
+    c.rotate(p.rotDeg * Math.PI / 180);
+
+    // hover: a very small lift (drawn slightly larger) so a hovered pixel
+    // reads as "reachable" without needing a 3D highlight
+    const s = state.hovered ? half * 1.06 : half;
+
+    c.beginPath();
+    if (p.shape === 'triangle'){
+      c.moveTo(0, -s); c.lineTo(s, s); c.lineTo(-s, s); c.closePath();
+    } else if (p.shape === 'diamond'){
+      c.moveTo(0, -s); c.lineTo(s, 0); c.lineTo(0, s); c.lineTo(-s, 0); c.closePath();
+    } else if (p.shape === 'circle'){
+      c.arc(0, 0, s, 0, Math.PI * 2);
+    } else { // square
+      c.rect(-s, -s, s * 2, s * 2);
+    }
+
+    c.fillStyle = p.colorHex;
+    c.fill();
+
+    // dark outline — the classic flat "pixel block" edge from before
+    c.lineWidth = state.selected ? 3 : 1.6;
+    c.strokeStyle = state.selected ? '#E8D9C0' : 'rgba(42,38,32,0.65)';
+    c.stroke();
+
+    // group-membership ring (Iron-Man multi-select highlight)
+    if (state.grouped){
+      c.beginPath();
+      c.arc(0, 0, s * 1.28, 0, Math.PI * 2);
+      c.strokeStyle = 'rgba(232,217,192,0.9)';
+      c.lineWidth = 2;
+      c.setLineDash([4, 3]);
+      c.stroke();
+      c.setLineDash([]);
+    }
+
+    // delete-hold progress: a growing red overlay, same red used by the
+    // old emissive-glow fist-delete feedback
+    if (state.deleteProgress > 0){
+      c.globalAlpha = state.deleteProgress * 0.85;
+      c.fillStyle = '#C56B5D';
+      c.fill();
+      c.globalAlpha = 1;
+    }
+
+    c.restore();
   }
 
   // ---------- pointer / gesture logic (shared by mouse + hand) ----------
-  function ndcFromEvent(e){
+  // fx/fy are 0..1 fractions of the scene-pane box (no NDC/camera projection
+  // needed — this is a flat 2D canvas, a screen point maps to a grid cell
+  // directly via cellFromScreen()).
+  function fracFromEvent(e){
     const rect = sceneCanvas.getBoundingClientRect();
     return {
-      x: ((e.clientX - rect.left) / rect.width) * 2 - 1,
-      y: -(((e.clientY - rect.top) / rect.height) * 2 - 1)
+      x: (e.clientX - rect.left) / rect.width,
+      y: (e.clientY - rect.top) / rect.height
     };
   }
 
-  function raycastGround(ndcX, ndcY){
-    raycaster.setFromCamera({ x:ndcX, y:ndcY }, camera);
-    const out = new THREE.Vector3();
-    raycaster.ray.intersectPlane(groundPlane, out);
-    return out;
+  // Screen point -> the pixel occupying that grid cell, or null.
+  function pixelFromScreen(px, py){
+    const cell = cellFromScreen(px, py);
+    return pixelAt(cell.col, cell.row);
   }
 
-  function raycastBlocks(ndcX, ndcY){
-    raycaster.setFromCamera({ x:ndcX, y:ndcY }, camera);
-    const meshes = blocks.map(b => b.mesh);
-    const hits = raycaster.intersectObjects(meshes);
-    if (hits.length) return hits[0].object.userData.blockData;
-    return null;
-  }
-
-  // Converts a scene-space NDC coordinate to an actual screen pixel point,
-  // so hand-tracking (which only knows NDC) can be tested against real
-  // HTML overlay elements like the gesture pickers.
-  function screenPointFromNdc(ndcX, ndcY){
+  // True when the given pane-fraction point currently lands on one of the
+  // in-scene gesture picker panels (shape/colour). Used to make palm-hold-
+  // to-place and picker-hover mutually exclusive — without this, hovering a
+  // picker item with an open hand could simultaneously start a "place pixel
+  // on the grid behind the panel" hold, since both share the open-palm pose.
+  function isOverPickerPanel(fx, fy){
+    const sp = screenFromPtr(fx, fy);
     const rect = sceneCanvas.getBoundingClientRect();
-    return {
-      x: rect.left + (ndcX + 1) / 2 * rect.width,
-      y: rect.top + (1 - (ndcY + 1) / 2) * rect.height
-    };
-  }
-
-  // True when the given NDC point currently lands on one of the in-scene
-  // gesture picker panels (shape/colour). Used to make palm-hold-to-place
-  // and picker-hover mutually exclusive — without this, hovering a picker
-  // item with an open hand could simultaneously start a "place block on
-  // the ground behind the panel" hold, since both share the open-palm pose.
-  function isOverPickerPanel(ndcX, ndcY){
-    const sp = screenPointFromNdc(ndcX, ndcY);
-    const el = document.elementFromPoint(sp.x, sp.y);
+    const el = document.elementFromPoint(rect.left + sp.x, rect.top + sp.y);
     return !!(el && el.closest && el.closest('.jg-picker'));
   }
 
   function processPointer(){
-    if (!scene) return;
-    const hoveredBlock = raycastBlocks(ptr.ndcX, ptr.ndcY);
+    if (!ctx2d) return;
+    const cursorScreen = screenFromPtr(ptr.x, ptr.y);
+    const hoveredBlock = pixelFromScreen(cursorScreen.x, cursorScreen.y);
+    hoveredForDraw = hoveredBlock;
 
     // ----- fist-hold-to-delete -----
     if (ptr.fist && hoveredBlock){
@@ -1988,16 +2072,14 @@ window.addEventListener('scroll', () => {
         fistHoldStart = performance.now();
       }
       const progress = Math.min(1, (performance.now() - fistHoldStart) / FIST_DELETE_MS);
-      hoveredBlock.mesh.material.emissive = new THREE.Color(0xC56B5D);
-      hoveredBlock.mesh.material.emissiveIntensity = progress * 0.9;
       if (progress >= 1){
         removeBlock(hoveredBlock);
         fistTargetBlock = null;
       }
     } else {
-      if (fistTargetBlock){
-        fistTargetBlock.mesh.material.emissiveIntensity = 0;
-      }
+      // Nothing to reset here — the delete-progress overlay is computed
+      // fresh from fistTargetBlock/fistHoldStart inside drawScene() every
+      // frame, so clearing fistTargetBlock below is all that's needed.
       fistTargetBlock = null;
     }
 
@@ -2013,153 +2095,183 @@ window.addEventListener('scroll', () => {
       if (hoveredBlock){
         draggingBlock = hoveredBlock;
         selectBlock(hoveredBlock);
-        dragStartNdc = { x:ptr.ndcX, y:ptr.ndcY };
-        dragStartRotY = hoveredBlock.rotY;
+        dragStartNdc = { x:ptr.x, y:ptr.y };
+        dragStartRotDeg = hoveredBlock.rotDeg;
         dragStartScale = hoveredBlock.scaleF;
+        // If the grabbed pixel is part of the current multi-select group,
+        // remember every group member's starting cell so Move can drag
+        // the whole group together (the Iron-Man-style group move).
+        if (currentMode === 'move' && selectedGroup.includes(hoveredBlock) && selectedGroup.length > 1){
+          groupDragAnchor = { col:hoveredBlock.col, row:hoveredBlock.row };
+          groupDragStartPositions = new Map(selectedGroup.map(b => [b, { col:b.col, row:b.row }]));
+        } else {
+          groupDragAnchor = null;
+          groupDragStartPositions = null;
+        }
       }
     }
 
     if (ptr.pinch && draggingBlock && !ptr.fist){
+      const cursorScreen2 = screenFromPtr(ptr.x, ptr.y);
       if (currentMode === 'move'){
-        const p = raycastGround(ptr.ndcX, ptr.ndcY);
-        if (p){
-          const gx = clampGrid(Math.round(p.x));
-          const gz = clampGrid(Math.round(p.z));
-          const gy = stackCountAt(gx, gz, draggingBlock);
-          const target = gridToWorld(gx, gy, gz);
-          target.y += 0.18; // lift slightly while held
-          draggingBlock.mesh.position.lerp(target, 0.5);
-          draggingBlock._pendingGx = gx;
-          draggingBlock._pendingGy = gy;
-          draggingBlock._pendingGz = gz;
+        const cell = cellFromScreen(cursorScreen2.x, cursorScreen2.y);
+        if (groupDragAnchor && groupDragStartPositions){
+          // Group move: every member shifts by the same col/row delta as
+          // the anchor pixel, so the whole group drags as one rigid shape —
+          // only committed on release if every resulting cell is free.
+          const dCol = cell.col - groupDragAnchor.col;
+          const dRow = cell.row - groupDragAnchor.row;
+          selectedGroup.forEach(b => {
+            const start = groupDragStartPositions.get(b);
+            b._pendingCol = clampGrid(start.col + dCol);
+            b._pendingRow = clampGrid(start.row + dRow);
+          });
+        } else if (!pixelAt(cell.col, cell.row, draggingBlock)){
+          draggingBlock._pendingCol = cell.col;
+          draggingBlock._pendingRow = cell.row;
         }
       } else if (currentMode === 'rotate' && dragStartNdc){
-        const dx = ptr.ndcX - dragStartNdc.x;
-        draggingBlock.rotY = dragStartRotY + dx * 6;
-        draggingBlock.mesh.rotation.y = draggingBlock.rotY;
-        jtRotate.value = Math.round(((draggingBlock.rotY * 180 / Math.PI) % 360 + 360) % 360);
+        const dx = ptr.x - dragStartNdc.x;
+        draggingBlock.rotDeg = dragStartRotDeg + dx * 360;
+        jtRotate.value = Math.round(((draggingBlock.rotDeg % 360) + 360) % 360);
       } else if (currentMode === 'scale' && dragStartNdc){
-        const dy = ptr.ndcY - dragStartNdc.y;
-        let s = dragStartScale + dy * 1.6;
+        const dy = ptr.y - dragStartNdc.y;
+        let s = dragStartScale - dy * 1.6;
         s = Math.max(0.5, Math.min(2.0, s));
         draggingBlock.scaleF = s;
-        draggingBlock.mesh.scale.setScalar(s);
         jtScale.value = Math.round(s * 100);
       }
     }
 
     if (pinchEnd && draggingBlock){
-      if (currentMode === 'move' && draggingBlock._pendingGx !== undefined){
-        draggingBlock.gx = draggingBlock._pendingGx;
-        draggingBlock.gy = draggingBlock._pendingGy;
-        draggingBlock.gz = draggingBlock._pendingGz;
-        draggingBlock.mesh.position.copy(gridToWorld(draggingBlock.gx, draggingBlock.gy, draggingBlock.gz));
+      if (currentMode === 'move'){
+        if (groupDragAnchor && groupDragStartPositions){
+          // Only commit the group move if every member's target cell is
+          // clear (either empty, or occupied by another member of the same
+          // group that's also moving out of the way) — otherwise the whole
+          // group snaps back to where it started, rather than partially
+          // overlapping another pixel.
+          const targets = selectedGroup.map(b => ({ b, col:b._pendingCol, row:b._pendingRow }));
+          const clashesOutsideGroup = targets.some(t => {
+            const occupant = pixelAt(t.col, t.row);
+            return occupant && !selectedGroup.includes(occupant);
+          });
+          if (!clashesOutsideGroup){
+            targets.forEach(t => { t.b.col = t.b._pendingCol; t.b.row = t.b._pendingRow; });
+          }
+          selectedGroup.forEach(b => { delete b._pendingCol; delete b._pendingRow; });
+        } else if (draggingBlock._pendingCol !== undefined){
+          draggingBlock.col = draggingBlock._pendingCol;
+          draggingBlock.row = draggingBlock._pendingRow;
+          delete draggingBlock._pendingCol;
+          delete draggingBlock._pendingRow;
+        }
       }
       draggingBlock = null;
       dragStartNdc = null;
+      groupDragAnchor = null;
+      groupDragStartPositions = null;
     }
 
     prevPinch = ptr.pinch;
 
     // ----- open-palm-hold-to-place -----
-    // Only active when nothing is being dragged/deleted, no block sits
-    // right where the palm is pointing (placing "into" an existing block
-    // doesn't make sense — the user drags to reposition an existing one
-    // with pinch instead), AND the palm isn't currently hovering one of
-    // the in-scene gesture pickers. Both placement and picking share the
-    // open-palm pose, so without this check the very first frame a picker
-    // item is hovered would get immediately claimed as a placement hold
-    // instead, and the picker would never get a turn.
-    const hoveredForPlacement = raycastBlocks(ptr.palmNdcX, ptr.palmNdcY);
-    const overPicker = isOverPickerPanel(ptr.palmNdcX, ptr.palmNdcY) || isOverPickerPanel(ptr.ndcX, ptr.ndcY);
+    // Only active when nothing is being dragged/deleted, no pixel already
+    // occupies the target cell (a 2D grid has no stacking — you drag an
+    // existing pixel to reposition it with pinch instead), AND the palm
+    // isn't currently hovering one of the in-scene gesture pickers. Both
+    // placement and picking share the open-palm pose, so without this
+    // check the very first frame a picker item is hovered would get
+    // immediately claimed as a placement hold instead.
+    const palmScreen = screenFromPtr(ptr.palmX, ptr.palmY);
+    const palmCell = cellFromScreen(palmScreen.x, palmScreen.y);
+    const hoveredForPlacement = pixelAt(palmCell.col, palmCell.row);
+    const overPicker = isOverPickerPanel(ptr.palmX, ptr.palmY) || isOverPickerPanel(ptr.x, ptr.y);
     const canConsiderPlacement = ptr.palmOpen && !draggingBlock && !hoveredForPlacement && !overPicker;
 
     if (canConsiderPlacement){
-      const p = raycastGround(ptr.palmNdcX, ptr.palmNdcY);
-      if (p){
-        const gx = clampGrid(Math.round(p.x));
-        const gz = clampGrid(Math.round(p.z));
+      if (!palmHoldActive){
+        palmHoldActive = true;
+        palmHoldStart = performance.now();
+        palmPlaced = false;
+      }
 
-        if (!palmHoldActive){
-          palmHoldActive = true;
-          palmHoldStart = performance.now();
-          palmPlaced = false;
-        }
+      placeGhostVisible = true;
+      placeGhostCol = palmCell.col;
+      placeGhostRow = palmCell.row;
 
-        placeGhostGroup.visible = true;
-        placeGhostGroup.position.set(gx, 0.02, gz);
+      const progress = Math.min(1, (performance.now() - palmHoldStart) / PALM_PLACE_MS);
+      placeGhostProgress = progress;
 
-        const progress = Math.min(1, (performance.now() - palmHoldStart) / PALM_PLACE_MS);
-        // rebuild the fill ring's arc each frame to show hold progress
-        // (cheap: 28 segments, only while actively holding)
-        placeGhostFill.geometry.dispose();
-        placeGhostFill.geometry = new THREE.RingGeometry(0.001, 0.46, 28, 1, -Math.PI/2, Math.max(0.001, progress * Math.PI * 2));
-        placeGhostRing.material.opacity = 0.4 + progress * 0.4;
-        placeGhostGroup.scale.setScalar(1 + progress * 0.12);
+      jgGesture.textContent = 'Open palm — placing (' + Math.round(progress * 100) + '%)';
 
-        jgGesture.textContent = 'Open palm — placing (' + Math.round(progress * 100) + '%)';
-
-        if (progress >= 1 && !palmPlaced){
-          palmPlaced = true;
-          const gy = stackCountAt(gx, gz);
-          if (gy < 6){ // sane stack cap so it can't run away while held
-            addBlock(currentShape, currentColor, gx, gz);
-          }
-          placeGhostGroup.visible = false;
-          palmHoldActive = false;
-        }
+      if (progress >= 1 && !palmPlaced){
+        palmPlaced = true;
+        addPixel(currentShape, currentColor, palmCell.col, palmCell.row);
+        placeGhostVisible = false;
+        palmHoldActive = false;
       }
     } else {
       if (palmHoldActive){
-        placeGhostGroup.visible = false;
+        placeGhostVisible = false;
         palmHoldActive = false;
       }
       palmPlaced = false;
+    }
+
+    // ----- point-hold-to-multi-select (Multi-Select mode only) -----
+    // Index-finger-only pose (ptr.pointOnly), dwelling over a pixel for
+    // POINT_SELECT_MS toggles it in/out of the selected group. Gated to
+    // Multi-Select mode so pointing during Move/Rotate/Scale never
+    // accidentally builds a group.
+    if (currentMode === 'select' && ptr.pointOnly && hoveredBlock && !overPicker){
+      if (pointTargetCell !== hoveredBlock){
+        pointTargetCell = hoveredBlock;
+        pointHoldStart = performance.now();
+      }
+      const pointProgress = Math.min(1, (performance.now() - pointHoldStart) / POINT_SELECT_MS);
+      if (pointProgress >= 1){
+        if (selectedGroup.includes(hoveredBlock)) removeFromGroup(hoveredBlock);
+        else addToGroup(hoveredBlock);
+        pointTargetCell = null; // require re-entering the pixel before it can be toggled again
+      }
+    } else {
+      pointTargetCell = null;
     }
 
     // gesture readout
     if (palmHoldActive){
       // already set above with live progress
     } else if (ptr.fist) jgGesture.textContent = 'Fist (hold to delete)';
-    else if (ptr.pinch) jgGesture.textContent = 'Pinch (' + currentMode + ')';
+    else if (currentMode === 'select' && ptr.pointOnly) jgGesture.textContent = 'Pointing (hold to add to group, ' + selectedGroup.length + ' selected)';
+    else if (ptr.pinch) jgGesture.textContent = 'Pinch (' + currentMode + (groupDragAnchor ? ', group of ' + selectedGroup.length : '') + ')';
     else if (ptr.palmOpen) jgGesture.textContent = 'Open palm';
     else jgGesture.textContent = 'Open — pointing';
   }
 
-  function feedPointer(ndcX, ndcY, pinch, fist, palmOpen, palmNdcX, palmNdcY){
-    ptr.ndcX = ndcX; ptr.ndcY = ndcY; ptr.pinch = pinch; ptr.fist = fist;
+  function feedPointer(x, y, pinch, fist, palmOpen, pointOnly, palmX, palmY){
+    ptr.x = x; ptr.y = y; ptr.pinch = pinch; ptr.fist = fist;
     ptr.palmOpen = !!palmOpen;
-    ptr.palmNdcX = palmNdcX === undefined ? ndcX : palmNdcX;
-    ptr.palmNdcY = palmNdcY === undefined ? ndcY : palmNdcY;
+    ptr.pointOnly = !!pointOnly;
+    ptr.palmX = palmX === undefined ? x : palmX;
+    ptr.palmY = palmY === undefined ? y : palmY;
   }
 
 
-  // ---------- mouse fallback + camera orbit ----------
+  // ---------- mouse fallback ----------
+  // No camera orbit any more — a flat 2D grid has nothing to orbit around.
+  // Left click/drag = pinch (grab/move), matching hand-tracking's pinch.
   sceneCanvas.addEventListener('pointerdown', (e) => {
-    if (e.button === 2) { orbiting = true; lastOrbitX = e.clientX; lastOrbitY = e.clientY; return; }
     mouseDown = true;
-    const n = ndcFromEvent(e);
-    feedPointer(n.x, n.y, true, false);
+    const n = fracFromEvent(e);
+    feedPointer(n.x, n.y, true, false, 0, false);
   });
   window.addEventListener('pointermove', (e) => {
     if (!jarvisActive) return;
-    if (orbiting){
-      camTheta -= (e.clientX - lastOrbitX) * 0.008;
-      camPhi = Math.max(0.35, Math.min(1.5, camPhi - (e.clientY - lastOrbitY) * 0.008));
-      lastOrbitX = e.clientX; lastOrbitY = e.clientY;
-      updateCameraPosition();
-      return;
-    }
-    const n = ndcFromEvent(e);
-    feedPointer(n.x, n.y, mouseDown, false);
+    const n = fracFromEvent(e);
+    feedPointer(n.x, n.y, mouseDown, false, 0, false);
   });
-  window.addEventListener('pointerup', () => { mouseDown = false; orbiting = false; feedPointer(ptr.ndcX, ptr.ndcY, false, false); });
-  sceneCanvas.addEventListener('contextmenu', (e) => e.preventDefault());
-  sceneCanvas.addEventListener('wheel', (e) => {
-    if (!jarvisActive) return;
-    camRadius = Math.max(5, Math.min(20, camRadius + e.deltaY * 0.01));
-    updateCameraPosition();
-  }, { passive:true });
+  window.addEventListener('pointerup', () => { mouseDown = false; feedPointer(ptr.x, ptr.y, false, false, 0, false); });
 
   window.addEventListener('resize', () => { if (jarvisActive) sizeRenderer(); });
 
@@ -2212,9 +2324,10 @@ window.addEventListener('scroll', () => {
       modeBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       const hints = {
-        move: 'Pinch an existing block to drag it. Open palm & hold 2s on the grid to place a new one.',
-        rotate: 'Pinch a block, then move your hand sideways to spin it.',
-        scale: 'Pinch a block, then move your hand up or down to resize it.'
+        move: 'Pinch an existing pixel to drag it (drag a multi-selected group the same way). Open palm & hold 2s on the grid to place a new one.',
+        rotate: 'Pinch a pixel, then move your hand sideways to spin it.',
+        scale: 'Pinch a pixel, then move your hand up or down to resize it.',
+        select: 'Point with just your index finger and hold over pixels to add them to a group. Switch to Move to drag the whole group together.'
       };
       sceneHint.textContent = hints[currentMode];
     });
@@ -2222,32 +2335,33 @@ window.addEventListener('scroll', () => {
 
   addBtn.addEventListener('click', () => {
     initSceneOnce();
-    let gx = 0, gz = 0;
-    if (selectedBlock){ gx = clampGrid(selectedBlock.gx + 1); gz = selectedBlock.gz; }
-    addBlock(currentShape, currentColor, gx, gz);
+    let col = 0, row = 0;
+    if (selectedBlock){ col = clampGrid(selectedBlock.col + 1); row = selectedBlock.row; }
+    addPixel(currentShape, currentColor, col, row);
   });
 
   // ----- gesture-only pointing: hover-and-hold to select shape/colour -----
-  // Reuses the same index-finger cursor (ptr.ndcX/ndcY) that drives the 3D
-  // scene, projected onto screen space to test against these HTML panels.
-  // Held with an open hand (not pinching/fist, so it doesn't fight with
-  // block dragging) for a short dwell time, with a visible radial fill
-  // via the --hold CSS variable.
+  // Reuses the same index-finger cursor (ptr.x/y, a pane fraction) that
+  // drives the 2D grid, projected onto screen space to test against these
+  // HTML panels. Held with an open hand (not pinching/fist, so it doesn't
+  // fight with pixel dragging) for a short dwell time, with a visible
+  // radial fill via the --hold CSS variable.
   const GESTURE_PICK_MS = 700;
   const GESTURE_PICK_COOLDOWN_MS = 500;
   let pickHoverEl = null, pickHoverStart = 0, pickCooldownUntil = 0;
 
   function processGesturePicking(){
     // Only index-finger pointing (not pinch, not fist, not palm-hold-in-
-    // progress) drives picking, so it never conflicts with block actions.
+    // progress) drives picking, so it never conflicts with pixel actions.
     const eligible = jarvisActive && !ptr.pinch && !ptr.fist && !palmHoldActive;
     if (!eligible){
       if (pickHoverEl){ pickHoverEl.style.setProperty('--hold', '0'); pickHoverEl = null; }
       return;
     }
 
-    const sp = screenPointFromNdc(ptr.ndcX, ptr.ndcY);
-    const el = document.elementFromPoint(sp.x, sp.y);
+    const rect = sceneCanvas.getBoundingClientRect();
+    const sp = screenFromPtr(ptr.x, ptr.y);
+    const el = document.elementFromPoint(rect.left + sp.x, rect.top + sp.y);
     const pickItem = el && el.closest ? el.closest('.jg-pick-item') : null;
 
     if (pickItem !== pickHoverEl){
@@ -2275,25 +2389,24 @@ window.addEventListener('scroll', () => {
 
   jtRotate.addEventListener('input', () => {
     if (!selectedBlock) return;
-    selectedBlock.rotY = jtRotate.value * Math.PI / 180;
-    selectedBlock.mesh.rotation.y = selectedBlock.rotY;
+    selectedBlock.rotDeg = +jtRotate.value; // just the data — drawPixelShape reads rotDeg fresh every frame, no mesh to sync
   });
   jtScale.addEventListener('input', () => {
     if (!selectedBlock) return;
     selectedBlock.scaleF = jtScale.value / 100;
-    selectedBlock.mesh.scale.setScalar(selectedBlock.scaleF);
   });
   jtDuplicate.addEventListener('click', () => {
     if (!selectedBlock) return;
-    const gx = clampGrid(selectedBlock.gx + 1);
-    addBlock(selectedBlock.shape, selectedBlock.colorHex, gx, selectedBlock.gz);
+    const col = clampGrid(selectedBlock.col + 1);
+    addPixel(selectedBlock.shape, selectedBlock.colorHex, col, selectedBlock.row);
   });
   jtDelete.addEventListener('click', () => {
     if (!selectedBlock) return;
     removeBlock(selectedBlock);
   });
   jtReset.addEventListener('click', () => {
-    [...blocks].forEach(b => removeBlock(b));
+    [...pixels].forEach(b => removeBlock(b));
+    clearGroup();
   });
 
   // click-to-select with mouse (tap without drag)
@@ -2301,8 +2414,9 @@ window.addEventListener('scroll', () => {
   sceneCanvas.addEventListener('pointerdown', (e) => { downX = e.clientX; downY = e.clientY; });
   sceneCanvas.addEventListener('pointerup', (e) => {
     if (Math.abs(e.clientX - downX) < 4 && Math.abs(e.clientY - downY) < 4){
-      const n = ndcFromEvent(e);
-      const hit = sceneReady ? raycastBlocks(n.x, n.y) : null;
+      const n = fracFromEvent(e);
+      const s = screenFromPtr(n.x, n.y);
+      const hit = sceneReady ? pixelFromScreen(s.x, s.y) : null;
       if (hit) selectBlock(hit); else deselectBlock();
     }
   });
@@ -2335,15 +2449,16 @@ window.addEventListener('scroll', () => {
   // is smoothed with an exponential moving average before any threshold is
   // applied. Pinch/fist use hysteresis (a looser "release" threshold than
   // "trigger" threshold) so a hand held right at the boundary doesn't flicker.
-  const smooth = { pinch: null, spread: null, curl: null, cx: null, cy: null };
+  const smooth = { pinch: null, spread: null, curl: null, cx: null, cy: null, indexExt: null, middleExt: null, ringExt: null, pinkyExt: null };
   const SMOOTH_POS = 0.45;   // cursor position: responsive but not jittery
-  const SMOOTH_SHAPE = 0.35; // pinch/spread/curl ratios: a bit steadier than position
+  const SMOOTH_SHAPE = 0.35; // pinch/spread/curl/finger-extension ratios: a bit steadier than position
 
   function ema(prev, next, a){ return prev === null ? next : prev + a * (next - prev); }
 
   let pinchActive = false;
   let fistActive = false;
   let palmOpenActive = false;
+  let pointOnlyActive = false; // index-only pointing, drives Multi-Select
 
   // Confirmation-frame counters: a gesture must satisfy its threshold for
   // several consecutive frames before it's allowed to flip "on". A single
@@ -2355,7 +2470,7 @@ window.addEventListener('scroll', () => {
   // moving naturally) sits in a wide ambiguous zone with no clean gap from
   // a real fist, so entry needs to be conservative even though the visible
   // FIST_DELETE_MS hold afterwards is the same for both.
-  let fistFrames = 0, palmFrames = 0;
+  let fistFrames = 0, palmFrames = 0, pointFrames = 0;
   const CONFIRM_FRAMES = 4;
   const FIST_CONFIRM_FRAMES = 7;
 
@@ -2368,11 +2483,11 @@ window.addEventListener('scroll', () => {
     if (!lm){
       jgHand.textContent = 'Not detected';
       // decay smoothing so a brief detection drop doesn't leave a stale
-      // pinch/fist/palm state stuck "on"
+      // pinch/fist/palm/point state stuck "on"
       smooth.pinch = null; smooth.spread = null; smooth.curl = null;
-      pinchActive = false; fistActive = false; palmOpenActive = false;
-      fistFrames = 0; palmFrames = 0;
-      feedPointer(ptr.ndcX, ptr.ndcY, false, false, 0);
+      pinchActive = false; fistActive = false; palmOpenActive = false; pointOnlyActive = false;
+      fistFrames = 0; palmFrames = 0; pointFrames = 0;
+      feedPointer(ptr.x, ptr.y, false, false, 0, false);
       return;
     }
 
@@ -2404,9 +2519,24 @@ window.addEventListener('scroll', () => {
     const knuckles = [5,9,13,17];
     const rawCurl = fingertips.reduce((s,i,idx) => s + dist2(lm[i], lm[knuckles[idx]]), 0) / fingertips.length / handSize;
 
+    // Per-finger extension (tip-to-own-knuckle distance / handSize) for the
+    // index-only "pointing" pose used by Multi-Select: index extended,
+    // middle/ring/pinky all curled. Same measurement as curl above but kept
+    // per-finger instead of averaged, since pointing needs index HIGH while
+    // the other three are LOW at the same time — an average alone can't
+    // tell that apart from an evenly half-curled hand.
+    const indexExt = dist2(lm[8], lm[5]) / handSize;
+    const middleExt = dist2(lm[12], lm[9]) / handSize;
+    const ringExt = dist2(lm[16], lm[13]) / handSize;
+    const pinkyExt = dist2(lm[20], lm[17]) / handSize;
+
     smooth.pinch = ema(smooth.pinch, rawPinch, SMOOTH_SHAPE);
     smooth.spread = ema(smooth.spread, rawSpread, SMOOTH_SHAPE);
     smooth.curl = ema(smooth.curl, rawCurl, SMOOTH_SHAPE);
+    smooth.indexExt = ema(smooth.indexExt, indexExt, SMOOTH_SHAPE);
+    smooth.middleExt = ema(smooth.middleExt, middleExt, SMOOTH_SHAPE);
+    smooth.ringExt = ema(smooth.ringExt, ringExt, SMOOTH_SHAPE);
+    smooth.pinkyExt = ema(smooth.pinkyExt, pinkyExt, SMOOTH_SHAPE);
 
     // Hysteresis: different thresholds to enter vs exit each state, so a
     // hand held right at the boundary doesn't flicker on/off every frame.
@@ -2434,22 +2564,31 @@ window.addEventListener('scroll', () => {
 
     const palmOpen = palmOpenActive;
 
+    // Point-only candidate: index clearly extended, middle/ring/pinky all
+    // clearly curled — thresholds validated against synthetic pointing vs.
+    // open vs. fist poses (index>0.55 while the other three<0.35 only ever
+    // appears in a genuine index-only point). Not allowed to fire alongside
+    // pinch/fist so it can't fight with delete or drag.
+    const pointCandidate = !pinchActive && !fistActive && smooth.indexExt > 0.55 && smooth.middleExt < 0.35 && smooth.ringExt < 0.35 && smooth.pinkyExt < 0.35;
+    if (!pointOnlyActive && pointCandidate) pointFrames++; else pointFrames = 0;
+    if (!pointOnlyActive && pointFrames >= CONFIRM_FRAMES) pointOnlyActive = true;
+    else if (pointOnlyActive && (pinchActive || fistActive || smooth.middleExt > 0.5)) { pointOnlyActive = false; pointFrames = 0; }
+
+    // Cursor position — plain 0..1 fractions of the pane, same convention
+    // the mouse path uses (fracFromEvent), so hand and mouse input feed
+    // the exact same coordinate space into feedPointer().
     const cxNorm = 1 - lm[8].x; // mirror to match displayed (mirrored) video
     const cyNorm = lm[8].y;
     smooth.cx = ema(smooth.cx, cxNorm, SMOOTH_POS);
     smooth.cy = ema(smooth.cy, cyNorm, SMOOTH_POS);
-    const ndcX = smooth.cx * 2 - 1;
-    const ndcY = -(smooth.cy * 2 - 1);
 
     // palm center for placement targeting (average of wrist + all knuckles)
     // rather than the fingertip, since an open palm's "center" is a steadier
     // point to aim with than any single finger.
     const palmCx = 1 - (lm[0].x + lm[5].x + lm[9].x + lm[13].x + lm[17].x) / 5;
     const palmCy = (lm[0].y + lm[5].y + lm[9].y + lm[13].y + lm[17].y) / 5;
-    const palmNdcX = palmCx * 2 - 1;
-    const palmNdcY = -(palmCy * 2 - 1);
 
-    feedPointer(ndcX, ndcY, pinchActive, fistActive, palmOpen ? 1 : 0, palmNdcX, palmNdcY);
+    feedPointer(smooth.cx, smooth.cy, pinchActive, fistActive, palmOpen ? 1 : 0, pointOnlyActive, palmCx, palmCy);
   }
 
   async function handLoop(){
@@ -2559,23 +2698,27 @@ window.addEventListener('scroll', () => {
   // harmless to leave in for anyone inspecting state from devtools.
   window.__jarvisDebug = function(){
     return {
-      blockCount: blocks.length,
+      pixelCount: pixels.length,
       currentShape, currentColor, currentMode,
-      selected: selectedBlock ? { gx:selectedBlock.gx, gy:selectedBlock.gy, gz:selectedBlock.gz, shape:selectedBlock.shape } : null,
+      selected: selectedBlock ? { col:selectedBlock.col, row:selectedBlock.row, shape:selectedBlock.shape } : null,
+      groupCount: selectedGroup.length,
       ptr: { ...ptr },
       palmHoldActive, sceneReady, jarvisActive,
       pickHoverElTag: pickHoverEl ? (pickHoverEl.dataset.shape || pickHoverEl.dataset.hex) : null,
       pickHoverStart, pickCooldownUntil,
       nowMs: performance.now(),
-      isOverPickerNow: isOverPickerPanel(ptr.ndcX, ptr.ndcY)
+      isOverPickerNow: isOverPickerPanel(ptr.x, ptr.y)
     };
   };
   window.__jarvisSimulateHand = function(landmarks){
     onHandResults({ multiHandLandmarks: landmarks ? [landmarks] : null });
   };
-  window.__jarvisRaycastCheck = function(){
-    const hit = raycastBlocks(ptr.ndcX, ptr.ndcY);
-    return hit ? { gx:hit.gx, gy:hit.gy, gz:hit.gz } : null;
+  // Grid-cell hit test at the current cursor position (renamed from the old
+  // 3D raycast — a flat 2D grid just needs a direct cell lookup).
+  window.__jarvisCellCheck = function(){
+    const s = screenFromPtr(ptr.x, ptr.y);
+    const hit = pixelFromScreen(s.x, s.y);
+    return hit ? { col:hit.col, row:hit.row } : null;
   };
 
   window.openJarvis = function(){
