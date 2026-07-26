@@ -1784,21 +1784,38 @@ window.addEventListener('scroll', () => {
     return c;
   }
 
+  // Low-segment, flat-shaded geometry — every shape reads as chunky, faceted
+  // "pixel blocks" (Minecraft-style) rather than smooth glossy primitives.
+  // Segment counts are kept just high enough to still read as their shape
+  // (e.g. an octagonal cylinder, an 8-sided cone) but low enough that each
+  // face is a distinct visible facet.
   function makeGeometry(shape){
-    if (shape === 'sphere') return new THREE.SphereGeometry(0.48, 22, 16);
-    if (shape === 'cylinder') return new THREE.CylinderGeometry(0.48, 0.48, 0.85, 22);
-    if (shape === 'cone') return new THREE.ConeGeometry(0.55, 0.9, 22);
+    if (shape === 'sphere') return new THREE.IcosahedronGeometry(0.56, 0); // 20 flat faces — obviously faceted, not round
+    if (shape === 'cylinder') return new THREE.CylinderGeometry(0.48, 0.48, 0.85, 8, 1);
+    if (shape === 'cone') return new THREE.ConeGeometry(0.55, 0.9, 6, 1);
     return new THREE.BoxGeometry(0.86, 0.86, 0.86);
   }
 
   function addBlock(shape, colorHex, gx, gz){
     const gy = stackCountAt(gx, gz);
     const geo = makeGeometry(shape);
-    const mat = new THREE.MeshStandardMaterial({ color:new THREE.Color(colorHex), roughness:0.45, metalness:0.18 });
+    geo.computeVertexNormals(); // per-face (not per-vertex) normals -> hard flat facets, no smoothing
+    // MeshLambertMaterial + flatShading: matte, evenly-lit flat colour per
+    // face — no specular gloss/roughness, so blocks read as solid flat
+    // "pixels" of colour instead of shaded 3D primitives.
+    const mat = new THREE.MeshLambertMaterial({ color:new THREE.Color(colorHex), flatShading:true });
     const mesh = new THREE.Mesh(geo, mat);
+    mesh.castShadow = false;
     const pos = gridToWorld(gx, gy, gz);
     mesh.position.copy(pos);
     scene.add(mesh);
+
+    // Thin dark edge outline on every block — the classic voxel/pixel-art
+    // "block" look comes as much from the outline as the flat fill.
+    const edges = new THREE.EdgesGeometry(geo, 20);
+    const outline = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color:0x2a2620, transparent:true, opacity:0.55 }));
+    mesh.add(outline);
+
     const data = { mesh, shape, gx, gy, gz, colorHex, rotY:0, scaleF:1 };
     mesh.userData.blockData = data;
     blocks.push(data);
@@ -1844,7 +1861,7 @@ window.addEventListener('scroll', () => {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setClearColor(0x000000, 0);
 
-    const ambient = new THREE.AmbientLight(0xffffff, 0.55);
+    const ambient = new THREE.AmbientLight(0xffffff, 0.7);
     scene.add(ambient);
     const dir = new THREE.DirectionalLight(0xfff3e0, 0.9);
     dir.position.set(6, 10, 4);
@@ -2318,14 +2335,29 @@ window.addEventListener('scroll', () => {
   // is smoothed with an exponential moving average before any threshold is
   // applied. Pinch/fist use hysteresis (a looser "release" threshold than
   // "trigger" threshold) so a hand held right at the boundary doesn't flicker.
-  const smooth = { pinch: null, spread: null, cx: null, cy: null };
+  const smooth = { pinch: null, spread: null, curl: null, cx: null, cy: null };
   const SMOOTH_POS = 0.45;   // cursor position: responsive but not jittery
-  const SMOOTH_SHAPE = 0.35; // pinch/spread ratios: a bit steadier than position
+  const SMOOTH_SHAPE = 0.35; // pinch/spread/curl ratios: a bit steadier than position
 
   function ema(prev, next, a){ return prev === null ? next : prev + a * (next - prev); }
 
   let pinchActive = false;
   let fistActive = false;
+  let palmOpenActive = false;
+
+  // Confirmation-frame counters: a gesture must satisfy its threshold for
+  // several consecutive frames before it's allowed to flip "on". A single
+  // noisy frame (motion blur, brief misdetection) can no longer trigger an
+  // action on its own — this is what previously caused fist-delete or
+  // palm-place to start unexpectedly on an ordinary relaxed hand. Fist gets
+  // a longer confirm window than palm-open because fist drives a destructive
+  // action (delete): a curled-but-not-fisted hand (fingers just resting or
+  // moving naturally) sits in a wide ambiguous zone with no clean gap from
+  // a real fist, so entry needs to be conservative even though the visible
+  // FIST_DELETE_MS hold afterwards is the same for both.
+  let fistFrames = 0, palmFrames = 0;
+  const CONFIRM_FRAMES = 4;
+  const FIST_CONFIRM_FRAMES = 7;
 
   function onHandResults(results){
     handCanvas.width = handCanvas.clientWidth;
@@ -2336,9 +2368,10 @@ window.addEventListener('scroll', () => {
     if (!lm){
       jgHand.textContent = 'Not detected';
       // decay smoothing so a brief detection drop doesn't leave a stale
-      // pinch/fist state stuck "on"
-      smooth.pinch = null; smooth.spread = null;
-      pinchActive = false; fistActive = false;
+      // pinch/fist/palm state stuck "on"
+      smooth.pinch = null; smooth.spread = null; smooth.curl = null;
+      pinchActive = false; fistActive = false; palmOpenActive = false;
+      fistFrames = 0; palmFrames = 0;
       feedPointer(ptr.ndcX, ptr.ndcY, false, false, 0);
       return;
     }
@@ -2356,26 +2389,50 @@ window.addEventListener('scroll', () => {
     const handSize = dist2(lm[0], lm[9]) || 0.001;
 
     const rawPinch = dist2(lm[4], lm[8]) / handSize;
+
+    // Spread: how far fingertips sit from the WRIST. Used only for
+    // palm-open — a genuinely open hand has fingertips far from the wrist.
     const fingertips = [8,12,16,20];
     const rawSpread = fingertips.reduce((s,i) => s + dist2(lm[i], lm[0]), 0) / fingertips.length / handSize;
 
+    // Curl: how close each fingertip sits to its OWN knuckle (MCP joint),
+    // independent of the wrist entirely. This is the real fist signal — a
+    // fist is defined by fingers curling into the palm, not by the whole
+    // hand being close to the wrist (which an ordinary relaxed/angled open
+    // hand can also read as, causing false fist triggers). Knuckle indices:
+    // index 5, middle 9, ring 13, pinky 17 — paired with tips 8,12,16,20.
+    const knuckles = [5,9,13,17];
+    const rawCurl = fingertips.reduce((s,i,idx) => s + dist2(lm[i], lm[knuckles[idx]]), 0) / fingertips.length / handSize;
+
     smooth.pinch = ema(smooth.pinch, rawPinch, SMOOTH_SHAPE);
     smooth.spread = ema(smooth.spread, rawSpread, SMOOTH_SHAPE);
+    smooth.curl = ema(smooth.curl, rawCurl, SMOOTH_SHAPE);
 
-    // Hysteresis: different thresholds to enter vs exit each state. Wider
-    // "on" band (0.50 enter / 0.62 exit) than the old fixed 0.42 — phone
-    // cameras tend to read fingertip distance a bit larger up close, so a
-    // tighter trigger was likely missing real pinches.
+    // Hysteresis: different thresholds to enter vs exit each state, so a
+    // hand held right at the boundary doesn't flicker on/off every frame.
     if (!pinchActive && smooth.pinch < 0.50) pinchActive = true;
     else if (pinchActive && smooth.pinch > 0.62) pinchActive = false;
 
-    if (!fistActive && smooth.spread < 0.58) fistActive = true;
-    else if (fistActive && smooth.spread > 0.70) fistActive = false;
+    // Fist candidate: fingertips genuinely curled in against their own
+    // knuckles — a much stricter cutoff than a "loosely bent" hand reaches,
+    // so moving your hand naturally (fingers relaxed, not deliberately
+    // clenched) can't be mistaken for a fist. Requires FIST_CONFIRM_FRAMES
+    // of consecutive confirmation before it actually fires.
+    const fistCandidate = smooth.curl < 0.24;
+    if (!fistActive && fistCandidate) fistFrames++; else fistFrames = 0;
+    if (!fistActive && fistFrames >= FIST_CONFIRM_FRAMES) fistActive = true;
+    else if (fistActive && smooth.curl > 0.38) { fistActive = false; fistFrames = 0; }
 
-    // Open-palm signal for placement: fingers clearly spread AND not
-    // pinching. This is the inverse end of the same spread measurement
-    // fist uses, so it stays consistent with the same calibration.
-    const palmOpen = !pinchActive && !fistActive && smooth.spread > 0.85;
+    // Open-palm candidate: fingers clearly extended AND spread away from
+    // the wrist, and not currently pinching or fisted. Also gated behind
+    // confirming frames — this is what previously let a passing hand pose
+    // start the 2s placement hold by accident.
+    const palmCandidate = !pinchActive && !fistActive && smooth.spread > 1.35 && smooth.curl > 0.65;
+    if (!palmOpenActive && palmCandidate) palmFrames++; else palmFrames = 0;
+    if (!palmOpenActive && palmFrames >= CONFIRM_FRAMES) palmOpenActive = true;
+    else if (palmOpenActive && (pinchActive || fistActive || smooth.spread < 1.15)) { palmOpenActive = false; palmFrames = 0; }
+
+    const palmOpen = palmOpenActive;
 
     const cxNorm = 1 - lm[8].x; // mirror to match displayed (mirrored) video
     const cyNorm = lm[8].y;
