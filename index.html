@@ -1956,7 +1956,7 @@ window.addEventListener('scroll', () => {
     // ----- pixels -----
     pixels.forEach(p => {
       const c = cellCenter(p.col, p.row);
-      drawPixelShape(ctx2d, p, c.x, c.y, cellSize * 0.86 * p.scaleF, {
+      drawPixelShape(ctx2d, p, c.x, c.y, cellSize * 0.96 * p.scaleF, {
         deleteProgress: (fistTargetBlock === p) ? Math.min(1, (performance.now() - fistHoldStart) / FIST_DELETE_MS) : 0,
         grouped: selectedGroup.includes(p),
         selected: selectedBlock === p,
@@ -1995,8 +1995,10 @@ window.addEventListener('scroll', () => {
     c.rotate(p.rotDeg * Math.PI / 180);
 
     // hover: a very small lift (drawn slightly larger) so a hovered pixel
-    // reads as "reachable" without needing a 3D highlight
-    const s = state.hovered ? half * 1.06 : half;
+    // reads as "reachable" without needing a 3D highlight. Kept small
+    // relative to the base size so it doesn't visually spill into a
+    // neighbouring cell now that pixels fill most of each cell.
+    const s = state.hovered ? half * 1.02 : half;
 
     c.beginPath();
     if (p.shape === 'triangle'){
@@ -2009,8 +2011,15 @@ window.addEventListener('scroll', () => {
       c.rect(-s, -s, s * 2, s * 2);
     }
 
+    // Fill at reduced opacity rather than a fully solid colour — the
+    // previous version filled with p.colorHex directly (alpha 1). Applied
+    // via globalAlpha (reset to 1 right after) rather than baking alpha
+    // into the colour string itself, so the stroke and any state overlays
+    // that follow stay unaffected.
+    c.globalAlpha = 0.82;
     c.fillStyle = p.colorHex;
     c.fill();
+    c.globalAlpha = 1;
 
     // dark outline — the classic flat "pixel block" edge from before
     c.lineWidth = state.selected ? 3 : 1.6;
@@ -2439,43 +2448,27 @@ window.addEventListener('scroll', () => {
     }
   });
 
-  // ---------- hand tracking (MediaPipe Gesture Recognizer, lazy-loaded) ----------
-  // Using @mediapipe/tasks-vision's GestureRecognizer instead of the older
-  // @mediapipe/hands package: Google trains and ships a dedicated gesture
-  // classifier (Closed_Fist, Open_Palm, Pointing_Up, etc.) built on top of
-  // the same 21-point hand landmarks, so fist/palm/point detection comes
-  // from a model trained on real-world hand images instead of hand-tuned
-  // geometry thresholds. Pinch has no canned category, so it still runs on
-  // the same landmark-distance math as before — only fist/palm/point moved
-  // to the model's classification.
-  const MP_VISION_CDN = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.35';
-  const MP_GESTURE_MODEL_URL = 'https://storage.googleapis.com/mediapipe-tasks/gesture_recognizer/gesture_recognizer.task';
-
-  let handsLoaded = false, gestureRecognizer = null, currentStream = null, handLoopRunning = false;
+  // ---------- hand tracking (MediaPipe, lazy-loaded) ----------
+  // Back on @mediapipe/hands (the older, stable package) rather than
+  // @mediapipe/tasks-vision's Gesture Recognizer — that switch made
+  // detection worse in practice, so reverting to the proven custom
+  // landmark-threshold approach that was already tuned and working.
+  let handsLoaded = false, handsInstance = null, currentStream = null, handLoopRunning = false;
   let handCtx = handCanvas.getContext('2d');
-  let mpDrawingUtils = null; // MediaPipe's DrawingUtils class instance, created once ctx is known
+
+  function loadScript(src){
+    return new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = src; s.crossOrigin = 'anonymous';
+      s.onload = resolve; s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
 
   async function loadHandLibs(){
     if (handsLoaded) return;
-    // @mediapipe/tasks-vision ships as an ES module (vision_bundle.mjs) —
-    // this page has no bundler and no <script type="module">, so a plain
-    // <script src> tag won't work here. A dynamic import() call creates
-    // its own module scope regardless of the calling script's type, which
-    // is what lets tasks-vision's internal WASM path resolution work
-    // correctly on a plain static HTML page.
-    const visionModule = await import(/* webpackIgnore: true */ MP_VISION_CDN);
-    const { GestureRecognizer, FilesetResolver, DrawingUtils } = visionModule;
-    const filesetResolver = await FilesetResolver.forVisionTasks(MP_VISION_CDN + '/wasm');
-    gestureRecognizer = await GestureRecognizer.createFromOptions(filesetResolver, {
-      baseOptions: { modelAssetPath: MP_GESTURE_MODEL_URL },
-      runningMode: 'VIDEO',
-      numHands: 1,
-      minHandDetectionConfidence: 0.6,
-      minHandPresenceConfidence: 0.6,
-      minTrackingConfidence: 0.6
-    });
-    mpDrawingUtils = new DrawingUtils(handCtx);
-    window.__MP_HandLandmarker_HAND_CONNECTIONS = visionModule.HandLandmarker.HAND_CONNECTIONS;
+    await loadScript('https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js');
+    await loadScript('https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js');
     handsLoaded = true;
   }
 
@@ -2512,10 +2505,10 @@ window.addEventListener('scroll', () => {
   const CONFIRM_FRAMES = 4;
   const FIST_CONFIRM_FRAMES = 7;
 
-  function onHandResults(result){
+  function onHandResults(results){
     handCtx.clearRect(0, 0, handCanvas.width, handCanvas.height);
 
-    const lm = result && result.landmarks && result.landmarks[0];
+    const lm = results.multiHandLandmarks && results.multiHandLandmarks[0];
     if (!lm){
       jgHand.textContent = 'Not detected';
       // decay smoothing so a brief detection drop doesn't leave a stale
@@ -2529,44 +2522,44 @@ window.addEventListener('scroll', () => {
 
     jgHand.textContent = 'Detected';
 
-    const HAND_CONNECTIONS = window.__MP_HandLandmarker_HAND_CONNECTIONS;
-    if (mpDrawingUtils && HAND_CONNECTIONS){
-      mpDrawingUtils.drawConnectors(lm, HAND_CONNECTIONS, { color:'#9E7D4E', lineWidth:2 });
-      mpDrawingUtils.drawLandmarks(lm, { color:'#E8D9C0', lineWidth:1, radius:2.5 });
+    if (window.drawConnectors && window.HAND_CONNECTIONS){
+      window.drawConnectors(handCtx, lm, window.HAND_CONNECTIONS, { color:'#9E7D4E', lineWidth:2 });
+      window.drawLandmarks(handCtx, lm, { color:'#E8D9C0', lineWidth:1, radius:2.5 });
     }
-
-    // The model's top classified gesture for this frame, if any (categories:
-    // None, Closed_Fist, Open_Palm, Pointing_Up, Thumb_Down, Thumb_Up,
-    // Victory, ILoveYou). Only the first three are used here.
-    const topGesture = result.gestures && result.gestures[0] && result.gestures[0][0];
-    const gestureName = topGesture ? topGesture.categoryName : 'None';
 
     // Hand size reference: wrist(0) to middle-knuckle(9). This scales every
     // other measurement so the same gesture reads the same whether the hand
     // fills the frame (phone held close) or is smaller (further away).
     const handSize = dist2(lm[0], lm[9]) || 0.001;
 
-    // Pinch has no canned gesture category in the model, so it still runs
-    // on the original landmark-distance math, unchanged.
     const rawPinch = dist2(lm[4], lm[8]) / handSize;
-    smooth.pinch = ema(smooth.pinch, rawPinch, SMOOTH_SHAPE);
-    if (!pinchActive && smooth.pinch < 0.50) pinchActive = true;
-    else if (pinchActive && smooth.pinch > 0.62) pinchActive = false;
 
-    // Fallback geometry (spread/curl/per-finger extension) is still
-    // computed and smoothed every frame, so fist/palm/point keep working
-    // via the original thresholds on any frame where the model itself
-    // returns no confident category (categoryName === 'None' or missing) —
-    // detection never goes fully blind just because the classifier was
-    // unsure on one frame.
+    // Spread: how far fingertips sit from the WRIST. Used only for
+    // palm-open — a genuinely open hand has fingertips far from the wrist.
     const fingertips = [8,12,16,20];
     const rawSpread = fingertips.reduce((s,i) => s + dist2(lm[i], lm[0]), 0) / fingertips.length / handSize;
+
+    // Curl: how close each fingertip sits to its OWN knuckle (MCP joint),
+    // independent of the wrist entirely. This is the real fist signal — a
+    // fist is defined by fingers curling into the palm, not by the whole
+    // hand being close to the wrist (which an ordinary relaxed/angled open
+    // hand can also read as, causing false fist triggers). Knuckle indices:
+    // index 5, middle 9, ring 13, pinky 17 — paired with tips 8,12,16,20.
     const knuckles = [5,9,13,17];
     const rawCurl = fingertips.reduce((s,i,idx) => s + dist2(lm[i], lm[knuckles[idx]]), 0) / fingertips.length / handSize;
+
+    // Per-finger extension (tip-to-own-knuckle distance / handSize) for the
+    // index-only "pointing" pose used by Multi-Select: index extended,
+    // middle/ring/pinky all curled. Same measurement as curl above but kept
+    // per-finger instead of averaged, since pointing needs index HIGH while
+    // the other three are LOW at the same time — an average alone can't
+    // tell that apart from an evenly half-curled hand.
     const indexExt = dist2(lm[8], lm[5]) / handSize;
     const middleExt = dist2(lm[12], lm[9]) / handSize;
     const ringExt = dist2(lm[16], lm[13]) / handSize;
     const pinkyExt = dist2(lm[20], lm[17]) / handSize;
+
+    smooth.pinch = ema(smooth.pinch, rawPinch, SMOOTH_SHAPE);
     smooth.spread = ema(smooth.spread, rawSpread, SMOOTH_SHAPE);
     smooth.curl = ema(smooth.curl, rawCurl, SMOOTH_SHAPE);
     smooth.indexExt = ema(smooth.indexExt, indexExt, SMOOTH_SHAPE);
@@ -2574,36 +2567,41 @@ window.addEventListener('scroll', () => {
     smooth.ringExt = ema(smooth.ringExt, ringExt, SMOOTH_SHAPE);
     smooth.pinkyExt = ema(smooth.pinkyExt, pinkyExt, SMOOTH_SHAPE);
 
-    const fallbackFist = smooth.curl < 0.24;
-    const fallbackPalm = !pinchActive && smooth.spread > 1.35 && smooth.curl > 0.65;
-    const fallbackPoint = !pinchActive && smooth.indexExt > 0.55 && smooth.middleExt < 0.35 && smooth.ringExt < 0.35 && smooth.pinkyExt < 0.35;
+    // Hysteresis: different thresholds to enter vs exit each state, so a
+    // hand held right at the boundary doesn't flicker on/off every frame.
+    if (!pinchActive && smooth.pinch < 0.50) pinchActive = true;
+    else if (pinchActive && smooth.pinch > 0.62) pinchActive = false;
 
-    // Model classification is the primary signal; geometry fallback only
-    // applies when the model itself has nothing confident to say. Not
-    // allowed to fire alongside pinch, same as before, so it never fights
-    // with grab/drag.
-    const fistCandidate = !pinchActive && (gestureName === 'Closed_Fist' || (gestureName === 'None' && fallbackFist));
-    const palmCandidate = !pinchActive && !fistActive && (gestureName === 'Open_Palm' || (gestureName === 'None' && fallbackPalm));
-    const pointCandidate = !pinchActive && !fistActive && (gestureName === 'Pointing_Up' || (gestureName === 'None' && fallbackPoint));
-
-    // Confirmation-frame + hysteresis debounce is kept even with a trained
-    // classifier behind it — a single-frame misclassification is still
-    // possible with any model, and this is what actually fixed the
-    // original "acts on its own" bug, so it stays as a safety net
-    // regardless of where the candidate signal comes from.
+    // Fist candidate: fingertips genuinely curled in against their own
+    // knuckles — a much stricter cutoff than a "loosely bent" hand reaches,
+    // so moving your hand naturally (fingers relaxed, not deliberately
+    // clenched) can't be mistaken for a fist. Requires FIST_CONFIRM_FRAMES
+    // of consecutive confirmation before it actually fires.
+    const fistCandidate = smooth.curl < 0.24;
     if (!fistActive && fistCandidate) fistFrames++; else fistFrames = 0;
     if (!fistActive && fistFrames >= FIST_CONFIRM_FRAMES) fistActive = true;
-    else if (fistActive && gestureName !== 'Closed_Fist' && smooth.curl > 0.38) { fistActive = false; fistFrames = 0; }
+    else if (fistActive && smooth.curl > 0.38) { fistActive = false; fistFrames = 0; }
 
+    // Open-palm candidate: fingers clearly extended AND spread away from
+    // the wrist, and not currently pinching or fisted. Also gated behind
+    // confirming frames — this is what previously let a passing hand pose
+    // start the 2s placement hold by accident.
+    const palmCandidate = !pinchActive && !fistActive && smooth.spread > 1.35 && smooth.curl > 0.65;
     if (!palmOpenActive && palmCandidate) palmFrames++; else palmFrames = 0;
     if (!palmOpenActive && palmFrames >= CONFIRM_FRAMES) palmOpenActive = true;
-    else if (palmOpenActive && (pinchActive || fistActive || (gestureName !== 'Open_Palm' && smooth.spread < 1.15))) { palmOpenActive = false; palmFrames = 0; }
+    else if (palmOpenActive && (pinchActive || fistActive || smooth.spread < 1.15)) { palmOpenActive = false; palmFrames = 0; }
 
     const palmOpen = palmOpenActive;
 
+    // Point-only candidate: index clearly extended, middle/ring/pinky all
+    // clearly curled — thresholds validated against synthetic pointing vs.
+    // open vs. fist poses (index>0.55 while the other three<0.35 only ever
+    // appears in a genuine index-only point). Not allowed to fire alongside
+    // pinch/fist so it can't fight with delete or drag.
+    const pointCandidate = !pinchActive && !fistActive && smooth.indexExt > 0.55 && smooth.middleExt < 0.35 && smooth.ringExt < 0.35 && smooth.pinkyExt < 0.35;
     if (!pointOnlyActive && pointCandidate) pointFrames++; else pointFrames = 0;
     if (!pointOnlyActive && pointFrames >= CONFIRM_FRAMES) pointOnlyActive = true;
-    else if (pointOnlyActive && (pinchActive || fistActive || (gestureName !== 'Pointing_Up' && smooth.middleExt > 0.5))) { pointOnlyActive = false; pointFrames = 0; }
+    else if (pointOnlyActive && (pinchActive || fistActive || smooth.middleExt > 0.5)) { pointOnlyActive = false; pointFrames = 0; }
 
     // Cursor position — plain 0..1 fractions of the pane, same convention
     // the mouse path uses (fracFromEvent), so hand and mouse input feed
@@ -2622,8 +2620,8 @@ window.addEventListener('scroll', () => {
     feedPointer(smooth.cx, smooth.cy, pinchActive, fistActive, palmOpen ? 1 : 0, pointOnlyActive, palmCx, palmCy);
   }
 
-  // Hand tracking runs its own recognition loop, throttled to ~24fps instead
-  // of a full 60fps requestAnimationFrame rate. Gesture Recognizer inference
+  // Hand tracking runs its own send-to-MediaPipe loop, throttled to ~24fps
+  // instead of a full 60fps requestAnimationFrame rate. MediaPipe inference
   // is by far the heaviest per-frame cost in this feature — gestures
   // (pinch/fist/point/palm) don't change fast enough to need 60
   // detections/sec, and throttling this frees up most of the main thread
@@ -2631,25 +2629,15 @@ window.addEventListener('scroll', () => {
   // compete for the same frame budget).
   const HAND_TRACK_INTERVAL_MS = 1000 / 24;
   let lastHandTrackTime = 0;
-  let lastVideoTime = -1;
 
-  function handLoop(){
+  async function handLoop(){
     if (!handLoopRunning) return;
     const now = performance.now();
     if (now - lastHandTrackTime >= HAND_TRACK_INTERVAL_MS){
       lastHandTrackTime = now;
-      // recognizeForVideo() runs synchronously and blocks the main thread
-      // for its duration (per MediaPipe's own docs) — there's no async
-      // .send()/.onResults() callback pair here like the old @mediapipe/hands
-      // API had. video.currentTime !== lastVideoTime avoids reprocessing
-      // the same decoded frame if this loop runs faster than the video
-      // itself advances.
-      if (video.readyState >= 2 && gestureRecognizer && video.currentTime !== lastVideoTime){
-        lastVideoTime = video.currentTime;
-        try{
-          const result = gestureRecognizer.recognizeForVideo(video, performance.now());
-          onHandResults(result);
-        } catch(e){ /* ignore transient frame errors */ }
+      if (video.readyState >= 2 && handsInstance){
+        try{ await handsInstance.send({ image: video }); }
+        catch(e){ /* ignore transient frame errors */ }
       }
     }
     requestAnimationFrame(handLoop);
@@ -2708,7 +2696,23 @@ window.addEventListener('scroll', () => {
     }
 
     camStatus.textContent = 'Starting hand tracking…';
-    if (!gestureRecognizer){
+    try{
+      handsInstance = new window.Hands({
+        locateFile: (file) => 'https://cdn.jsdelivr.net/npm/@mediapipe/hands/' + file
+      });
+      handsInstance.setOptions({
+        maxNumHands: 1,
+        // Lite model (0) instead of full (1): this app only needs coarse
+        // gesture detection (pinch/fist/point/spread thresholds), not
+        // fine finger articulation, so the lighter/faster model costs no
+        // functionality here while noticeably reducing inference time —
+        // especially on phones, which is where lag was most noticeable.
+        modelComplexity: 0,
+        minDetectionConfidence: 0.6,
+        minTrackingConfidence: 0.6
+      });
+      handsInstance.onResults(onHandResults);
+    } catch(err){
       camStatus.textContent = 'Hand tracking model failed to start — using mouse instead.';
       return;
     }
@@ -2722,21 +2726,12 @@ window.addEventListener('scroll', () => {
 
   function stopHandTracking(){
     handLoopRunning = false;
-    // gestureRecognizer itself is NOT nulled here — it's created once
-    // (gated by handsLoaded inside loadHandLibs) and safely reused across
-    // close/reopen, so reopening Jarvis doesn't re-download the model or
-    // reinitialize the WASM runtime every time.
+    handsInstance = null;
     if (currentStream){
       try{ currentStream.getTracks().forEach(t => t.stop()); }catch(e){}
       currentStream = null;
     }
     video.srcObject = null;
-    // A fresh camera stream's currentTime restarts counting from 0, so
-    // lastVideoTime must reset too — otherwise handLoop's "already
-    // processed this frame" guard could compare a new stream's early
-    // frames against a stale value left over from the previous session
-    // and incorrectly skip them.
-    lastVideoTime = -1;
     jgHand.textContent = 'Not detected';
     jgGesture.textContent = '—';
     camStatus.style.opacity = '1';
@@ -2763,10 +2758,8 @@ window.addEventListener('scroll', () => {
       isOverPickerNow: isOverPickerPanel(ptr.x, ptr.y)
     };
   };
-  window.__jarvisSimulateHand = function(landmarks, gestureCategoryName){
-    const result = { landmarks: landmarks ? [landmarks] : null };
-    if (gestureCategoryName) result.gestures = [[{ categoryName: gestureCategoryName, score: 0.99 }]];
-    onHandResults(result);
+  window.__jarvisSimulateHand = function(landmarks){
+    onHandResults({ multiHandLandmarks: landmarks ? [landmarks] : null });
   };
   // Grid-cell hit test at the current cursor position (renamed from the old
   // 3D raycast — a flat 2D grid just needs a direct cell lookup).
